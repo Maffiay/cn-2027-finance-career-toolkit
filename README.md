@@ -5,8 +5,11 @@
 > 零依赖 Node.js CLI & 浏览器通用 ES Module 开源工具库（纯 MIT 协议，全部核心引擎 100% 免费开源）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Web%20App-GitHub%20Pages-0f52ba.svg)](https://maffiay.github.io/cn-2027-finance-career-toolkit/)
 [![Node.js >=20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](https://nodejs.org/)
 [![Dependencies: 0](https://img.shields.io/badge/Dependencies-0-0ea5e9.svg)](#)
+
+> 🚀 **免安装在线版（零登录 · 100% 本地离线计算 · 浅/深色双主题）**：**[https://maffiay.github.io/cn-2027-finance-career-toolkit/](https://maffiay.github.io/cn-2027-finance-career-toolkit/)**（内置 3 合 1 交互式网页计算器与 SVG 悬崖曲线图，底层算法与本仓库 `src/*.mjs` 通过自动化一致性单测锁死 1:1 同源）
 
 ---
 
@@ -25,15 +28,16 @@
 
 ---
 
-## 免安装在线浏览器版（3 个永久免费纯静态网页计算器）
+## 免安装在线浏览器版（专属 3 合 1 静态网页精算台 + 单页版）
 
-不想开终端？以下 3 个浏览器可视化计算器与本开源仓库底层算法 **1:1 同源**，纯前端离线运行、零登录、零追踪、带交互式 SVG 悬崖曲线图：
+不想开终端？本仓库直接通过 GitHub Pages 托管了 **专属 3 合 1 交互式中文网页精算台**（`docs/index.html` + `docs/engines.mjs`），纯前端本地离线运行、零登录、零追踪、零外部 CDN、自带浅/深色主题与交互式 SVG 曲线图：
 
 | 免费在线工具 | 核心可视化功能 | 直达链接 |
 | :--- | :--- | :--- |
-| **2027 年终奖计税盲区与最优拆分计算器** | 6 大盲区实得曲线图 + 3 方案对比 + 一键复制 HR 沟通摘要 | [立即在线试算 →](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-bonus-tax-calc/) |
-| **2027 电商全平台保本 ROI 与退货率悬崖测算器** | 7 平台预设 + 伪/真保本对比 + 退货率悬崖曲线与成本瀑布图 | [立即在线试算 →](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/ecommerce-roas-cliff-calc/) |
-| **2027 春招/跳槽多 Offer 税后总包与谈薪倒推器** | 9 城社保封顶 + 双 Offer 堆叠柱状图 + 谈薪底牌月薪反推 | [立即在线试算 →](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-offer-net-calc/) |
+| **🚀 本仓库专属 · 2027 3合1 交互式精算台（推荐）** | 一页切换 **年终奖盲区拆分 + 7平台电商 ROAS 悬崖 + 9城 Offer 总包谈薪反推**（浅/深色双模式） | **[立即在线试算 →](https://maffiay.github.io/cn-2027-finance-career-toolkit/)** |
+| **独立页 · 2027 年终奖计税盲区与最优拆分计算器** | 6 大盲区实得曲线图 + 3 方案对比 + 一键复制 HR 沟通摘要 | [直达年终奖 Tab →](https://maffiay.github.io/cn-2027-finance-career-toolkit/#bonus) · [独立单页版](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-bonus-tax-calc/) |
+| **独立页 · 2027 电商全平台保本 ROI 与退货率悬崖测算器** | 7 平台预设 + 伪/真保本对比 + 退货率悬崖曲线与成本瀑布图 | [直达电商 ROAS Tab →](https://maffiay.github.io/cn-2027-finance-career-toolkit/#roas) · [独立单页版](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/ecommerce-roas-cliff-calc/) |
+| **独立页 · 2027 春招/跳槽多 Offer 税后总包与谈薪倒推器** | 9 城社保封顶 + 双 Offer 堆叠柱状图 + 谈薪底牌月薪反推 | [直达 Offer 对比 Tab →](https://maffiay.github.io/cn-2027-finance-career-toolkit/#offer) · [独立单页版](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/china-2027-offer-net-calc/) |
 | **全部 13 款免费开发者与效率工具中心** | 涵盖 B2B 域名体检、LLM GPU 成本、GEO/AEO 审计与财务算账 | [浏览工具中心 →](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/) |
 
 ---
@@ -44,7 +48,7 @@
 git clone https://github.com/Maffiay/cn-2027-finance-career-toolkit.git
 cd cn-2027-finance-career-toolkit
 
-# 运行全部 16 组确定性单元测试（零外部依赖）
+# 运行全部 18 组确定性单元测试（含 docs/ 网页版引擎 1:1 一致性校验，零外部依赖）
 npm test
 
 # 1) 2027 年终奖盲区 & 最优拆分测算
@@ -224,7 +228,7 @@ console.log(cmp.comparisons[1].reqMonthlyPlus15); // 20900
 - **`cn2027 roas`** — Multi-platform e-commerce true breakeven ROAS & return-rate cliff engine (`1 / (1 - r)` dilution + sunk outbound/return logistics, shipping insurance, return damage, refund-only 100% COGS burn, affiliate commissions, VAT & FX loss) with built-in presets for **Douyin, Pinduoduo, Tmall/Taobao, TikTok Shop (MY/US/UK), and Amazon FBA**.
 - **`cn2027 offer`** — Multi-offer net-pay & real hourly wage comparator across **9 major Chinese cities** (Beijing, Shanghai, Shenzhen, Hangzhou, Guangzhou, Chengdu, Suzhou, Nanjing, Wuhan) with statutory social security / housing fund caps, supplementary housing fund, sign-on bonus, RSU equity taxation, switching-cost payback months, and a binary-search reverse salary negotiation solver.
 
-Run `npm test` to execute all **16 deterministic unit & CLI integration tests** with zero external dependencies.
+Run `npm test` to execute all **18 deterministic unit, CLI & GitHub Pages parity tests** with zero external dependencies. Try the zero-login live web app at **[https://maffiay.github.io/cn-2027-finance-career-toolkit/](https://maffiay.github.io/cn-2027-finance-career-toolkit/)**.
 
 ---
 

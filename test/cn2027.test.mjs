@@ -1,6 +1,6 @@
 /**
  * Deterministic verification suite for cn-2027-finance-career-toolkit (Node >=20 built-in node:test)
- * 16 tests covering:
+ * 18 tests covering:
  *   - All 7 China 2027 IIT comprehensive brackets & all 6 annual bonus tax cliff blind zones
  *   - Mathematically exact global optimal bonus split vs brute-force sweep
  *   - All 7 e-commerce platform presets from first principles + 1/(1-r) return-rate cliff
@@ -8,6 +8,7 @@
  *   - China 9-city social/housing fund clamping, supplementary fund, RSU equity, multi-offer & reverse solver
  *   - Full CLI end-to-end tests (--json, text, --cliffs, --curve, --compare, --a/--b, error handling)
  *   - Zero-dependency browser-isomorphic guarantee, pure 21-line SPDX MIT license & zero secret/path leaks
+ *   - GitHub Pages docs/engines.mjs 1:1 source & runtime parity + docs/index.html self-containment
  */
 
 import test from 'node:test';
@@ -449,4 +450,83 @@ test('16. Pure 21-line SPDX MIT LICENSE & zero secret / local-path leak audit ac
     }
   }
   walk(REPO_ROOT);
+});
+
+test('17. GitHub Pages docs/engines.mjs exact source-sync & runtime deep-equality parity with src/*.mjs', async () => {
+  const srcMod = await import('../src/index.mjs');
+  const docsMod = await import('../docs/engines.mjs');
+
+  // 1. Exact named export parity
+  assert.deepEqual(
+    Object.keys(docsMod).sort(),
+    Object.keys(srcMod).sort(),
+    'docs/engines.mjs must export the exact same symbols as src/index.mjs'
+  );
+
+  // 2. Deterministic source-level sync verification against src/bonus-engine.mjs + roas-engine.mjs + offer-engine.mjs
+  const bonusSrc = fs.readFileSync(path.join(REPO_ROOT, 'src', 'bonus-engine.mjs'), 'utf8').replace(/\r\n/g, '\n');
+  const roasSrcRaw = fs.readFileSync(path.join(REPO_ROOT, 'src', 'roas-engine.mjs'), 'utf8').replace(/\r\n/g, '\n');
+  const offerSrcRaw = fs.readFileSync(path.join(REPO_ROOT, 'src', 'offer-engine.mjs'), 'utf8').replace(/\r\n/g, '\n');
+  const roasSrc = roasSrcRaw.replace(/function clamp\(v, lo, hi\) \{\n  return Math\.min\(hi, Math\.max\(lo, v\)\);\n\}\n\n/, '');
+  const offerSrc = offerSrcRaw.replace(/import \{\n[\s\S]*?\} from '\.\/bonus-engine\.mjs';\n\n/, '');
+  const docsRaw = fs.readFileSync(path.join(REPO_ROOT, 'docs', 'engines.mjs'), 'utf8').replace(/\r\n/g, '\n');
+
+  assert.ok(docsRaw.includes(bonusSrc.trim()), 'docs/engines.mjs bonus engine must stay 1:1 synced with src/bonus-engine.mjs');
+  assert.ok(docsRaw.includes(roasSrc.trim()), 'docs/engines.mjs roas engine must stay 1:1 synced with src/roas-engine.mjs');
+  assert.ok(docsRaw.includes(offerSrc.trim()), 'docs/engines.mjs offer engine must stay 1:1 synced with src/offer-engine.mjs');
+
+  // 3. Runtime deep-equality parity across all 3 engines
+  const bonusInputs = [
+    { annualSalary: 180000, annualBonus: 37000, annualSocialFund: 28000, annualSpecialDeduction: 24000 },
+    { annualSalary: 320000, annualBonus: 150000, annualSocialFund: 48000, annualSpecialDeduction: 24000 },
+    { annualSalary: 72000, annualBonus: 60000, annualSocialFund: 15000, annualSpecialDeduction: 18000 },
+  ];
+  for (const inp of bonusInputs) {
+    assert.deepEqual(docsMod.analyzeBonusTax(inp), srcMod.analyzeBonusTax(inp));
+  }
+
+  for (const plat of Object.keys(srcMod.PLATFORM_PRESETS)) {
+    assert.deepEqual(
+      docsMod.calculateOrderEconomics({ platform: plat }),
+      srcMod.calculateOrderEconomics({ platform: plat }),
+      `ROAS parity failed for platform ${plat}`
+    );
+    assert.deepEqual(
+      docsMod.buildReturnCliffCurve({ platform: plat }),
+      srcMod.buildReturnCliffCurve({ platform: plat }),
+      `Return cliff curve parity failed for platform ${plat}`
+    );
+  }
+
+  const offerPair = [
+    { id: 'a', name: 'A', city: 'shanghai', monthlySalary: 25000, salaryMonths: 14, fundRatePersonal: 7 },
+    { id: 'b', name: 'B', city: 'hangzhou', monthlySalary: 34000, salaryMonths: 16, supplementaryFundRate: 5, annualEquityValue: 60000, switchingCost: 30000 },
+  ];
+  assert.deepEqual(docsMod.compareOffers(offerPair), srcMod.compareOffers(offerPair));
+});
+
+test('18. GitHub Pages docs/index.html zero-CDN, /docs-root safe imports & live CTA integrity', () => {
+  const htmlPath = path.join(REPO_ROOT, 'docs', 'index.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/index.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+
+  // Must import ./engines.mjs (never ../src/ which 404s when GitHub Pages serves /docs as root)
+  assert.ok(html.includes("from './engines.mjs'"), 'docs/index.html must import ./engines.mjs');
+  assert.ok(!html.includes('../src/'), 'docs/index.html must NOT reference ../src/ outside /docs root');
+
+  // Zero external script/stylesheet/font/image CDN dependencies
+  assert.ok(!/<script[^>]+src=["']https?:/i.test(html), 'Zero external script CDNs allowed');
+  assert.ok(!/<link[^>]+rel=["']stylesheet["'][^>]+href=["']https?:/i.test(html), 'Zero external stylesheet CDNs allowed');
+  assert.ok(!/<img[^>]+src=["']https?:/i.test(html), 'Zero external image CDNs allowed');
+  assert.ok(html.includes('rel="icon" type="image/svg+xml" href="data:image/svg+xml'), 'Inline SVG favicon required to prevent /favicon.ico 404');
+
+  // All 3 calculator panels + theme toggle + LIVE 面包多 & GitHub links
+  assert.ok(html.includes('id="panel-bonus"') && html.includes('id="panel-roas"') && html.includes('id="panel-offer"'));
+  assert.ok(html.includes('id="themeToggle"'));
+  assert.ok(html.includes('https://mbd.pub/o/bread/YZaZmZ1tZg=='), 'Missing LIVE ¥69.9 6-in-1 bundle checkout link');
+  assert.ok(html.includes('https://mbd.pub/o/bread/YZaZmZ1rZg=='), 'Missing LIVE 清序 2027 link');
+  assert.ok(html.includes('https://mbd.pub/o/bread/YZaZmZ1sag=='), 'Missing LIVE 电商 ROI 工作台 link');
+  assert.ok(html.includes('https://mbd.pub/o/bread/YZaZmZ1saw=='), 'Missing LIVE 薪跃 2027 link');
+  assert.ok(html.includes('https://mbd.pub/o/bread/YZaZmZ1sbA=='), 'Missing LIVE 财务表格 3合1 link');
+  assert.ok(html.includes('https://github.com/Maffiay/cn-2027-finance-career-toolkit'), 'Missing GitHub repo link');
 });
