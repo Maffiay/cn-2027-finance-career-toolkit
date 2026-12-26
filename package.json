@@ -1,0 +1,57 @@
+{
+  "name": "cn-2027-finance-career-toolkit",
+  "version": "1.0.0",
+  "description": "2027 中国个税年终奖计税盲区与最优拆分、全平台电商真实保本 ROI（退货率悬崖）及春招/跳槽 Offer 税后总包精算对比 — 零依赖 Node.js CLI & 浏览器通用 ES Module 开源工具库 (MIT)",
+  "type": "module",
+  "bin": {
+    "cn2027": "./bin/cn2027.mjs"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./bonus": "./src/bonus-engine.mjs",
+    "./roas": "./src/roas-engine.mjs",
+    "./offer": "./src/offer-engine.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test test/cn2027.test.mjs",
+    "demo:bonus": "node bin/cn2027.mjs bonus --salary 180000 --bonus 37000 --social 28000 --deduct 24000",
+    "demo:roas": "node bin/cn2027.mjs roas --platform douyin --curve",
+    "demo:offer": "node bin/cn2027.mjs offer --compare",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": [
+    "chinese-tax-calculator",
+    "china-iit",
+    "annual-bonus",
+    "ecommerce-roas",
+    "breakeven-roas",
+    "offer-calculator",
+    "finance-toolkit",
+    "2027",
+    "nodejs",
+    "cli",
+    "zero-dependency",
+    "open-source"
+  ],
+  "author": "Maffiay & RecallRadar HQ",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Maffiay/cn-2027-finance-career-toolkit.git"
+  },
+  "homepage": "https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/",
+  "bugs": {
+    "url": "https://github.com/Maffiay/cn-2027-finance-career-toolkit/issues"
+  }
+}
