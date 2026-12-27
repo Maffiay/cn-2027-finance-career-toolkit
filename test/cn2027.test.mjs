@@ -528,5 +528,29 @@ test('18. GitHub Pages docs/index.html zero-CDN, /docs-root safe imports & live 
   assert.ok(html.includes('https://mbd.pub/o/bread/YZaZmZ1sag=='), 'Missing LIVE 电商 ROI 工作台 link');
   assert.ok(html.includes('https://mbd.pub/o/bread/YZaZmZ1saw=='), 'Missing LIVE 薪跃 2027 link');
   assert.ok(html.includes('https://mbd.pub/o/bread/YZaZmZ1sbA=='), 'Missing LIVE 财务表格 3合1 link');
+  assert.ok(html.includes('https://mbd.pub/o/bread/YZaZmZ1raQ=='), 'Missing LIVE 年终述职 PPT 5套50页 link');
+  assert.ok(html.includes('https://mbd.pub/o/bread/YZaZmZ1raw=='), 'Missing LIVE OfflineSheetPro link');
   assert.ok(html.includes('https://github.com/Maffiay/cn-2027-finance-career-toolkit'), 'Missing GitHub repo link');
+});
+
+test('19. GitHub Pages docs/index.html interactive sample preview modal, contextual bridges & zero fake urgency', () => {
+  const html = fs.readFileSync(path.join(REPO_ROOT, 'docs', 'index.html'), 'utf8');
+
+  // Dynamic contextual bridge headlines in all 3 calculator result panels
+  assert.ok(html.includes('id="b-bridge-headline"'), 'Missing Bonus dynamic bridge headline');
+  assert.ok(html.includes('id="r-bridge-headline"'), 'Missing ROAS dynamic bridge headline');
+  assert.ok(html.includes('id="o-bridge-headline"'), 'Missing Offer dynamic bridge headline');
+  assert.ok(html.includes('id="r-copy-btn"') && html.includes('id="o-copy-btn"'), 'Missing ROAS/Offer free copy buttons');
+
+  // Expandable deliverable checklists + interactive 6-pack preview modal
+  assert.ok(html.includes('id="samplePreviewModal"') && html.includes('role="dialog"'), 'Missing accessible preview modal');
+  for (const key of ['finance-xlsx', 'ecom-roi', 'xinyue', 'qingxu', 'ppt-50', 'offlinesheet']) {
+    assert.ok(html.includes(`data-preview-tab="${key}"`), `Missing preview modal tab: ${key}`);
+  }
+  assert.ok(html.includes('4,356'), 'Missing verified 4,356 Excel formula count');
+  assert.ok(html.includes('635'), 'Missing verified 635 PDF hyperlink count');
+  assert.ok(html.includes('50 页'), 'Missing verified 50-slide PPT count');
+
+  // Zero fake urgency / fake countdown strings
+  assert.ok(!/倒计时|仅剩\s*\d+\s*名额|限时\s*\d+\s*分钟/i.test(html), 'Forbidden fake urgency or countdown pattern found');
 });

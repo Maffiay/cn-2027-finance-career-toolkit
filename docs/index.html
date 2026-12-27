@@ -924,50 +924,70 @@
       white-space: nowrap;
     }
 
-    /* Quiet Contextual Inline Pro Hint */
+    /* Contextual Result-to-Deliverable Bridge Card */
     .inline-pro-hint {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 12px;
-      flex-wrap: wrap;
-      padding: 9px 13px;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px 15px;
       border-radius: var(--radius-md);
-      background: color-mix(in srgb, var(--accent-soft) 38%, var(--surface));
-      border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
-      font-size: 12.2px;
-      line-height: 1.45;
+      background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+      font-size: 12.6px;
+      line-height: 1.5;
       color: var(--ink-2);
     }
 
+    .bridge-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+    }
+
     .inline-pro-hint-text {
-      flex: 1 1 240px;
+      flex: 1 1 280px;
       min-width: 0;
     }
 
+    .bridge-headline {
+      font-size: 13.2px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 3px;
+    }
+
+    .bridge-sub {
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
     .inline-pro-hint-links {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
-      flex-shrink: 0;
       max-width: 100%;
     }
 
     .inline-pro-link {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 3px 9px;
+      gap: 4px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
-      font-size: 11.8px;
+      font-size: 12px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       text-decoration: none;
       white-space: nowrap;
+      cursor: pointer;
       transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
     }
 
@@ -978,16 +998,305 @@
       text-decoration: none;
     }
 
-    .inline-pro-link.bundle {
-      background: var(--accent-soft);
-      border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+    .inline-pro-link.preview-btn {
+      border-style: dashed;
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border-strong));
       color: var(--accent);
     }
 
-    .inline-pro-link.bundle:hover {
+    .inline-pro-link.bundle {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-ink);
+    }
+
+    .inline-pro-link.bundle:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    .bridge-details {
+      border-top: 1px dashed color-mix(in srgb, var(--accent) 22%, var(--border));
+      padding-top: 8px;
+      font-size: 12px;
+    }
+
+    .bridge-details summary {
+      cursor: pointer;
+      font-weight: 650;
+      color: var(--accent);
+      user-select: none;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bridge-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .bridge-details summary::before {
+      content: "▸";
+      font-size: 11px;
+      transition: transform 140ms ease;
+      display: inline-block;
+    }
+
+    .bridge-details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .bridge-checklist {
+      margin: 8px 0 2px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+    }
+
+    .bridge-checklist li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    .bridge-checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .bridge-checklist strong {
+      color: var(--ink);
+    }
+
+    /* Interactive Sample Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 14, 22, 0.66);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 780px;
+      max-height: min(88vh, 760px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .modal-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      flex-shrink: 0;
+    }
+
+    .modal-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 120ms ease;
+    }
+
+    .modal-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+    }
+
+    .spec-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .spec-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+
+    .spec-stat-k {
+      font-size: 11px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .spec-stat-v {
+      font-size: 14px;
+      font-weight: 750;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .spec-tree {
+      margin: 0 0 14px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      line-height: 1.65;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .sample-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      background: var(--surface-2);
+    }
+
+    .sample-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .mini-heat {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .mini-heat span {
+      padding: 5px 3px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .mini-heat .mh-head { background: var(--surface); font-weight: 700; color: var(--ink-2); }
+    .mini-heat .mh-g { background: var(--green-bg); color: var(--green); border-color: var(--green-border); font-weight: 700; }
+    .mini-heat .mh-a { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); font-weight: 700; }
+    .mini-heat .mh-r { background: var(--red-bg); color: var(--red); border-color: var(--red-border); font-weight: 700; }
+
+    .ppt-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ppt-swatch {
+      border-radius: var(--radius-sm);
+      padding: 8px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+      border: 1px solid var(--border);
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .modal-foot-note {
+      font-size: 11.8px;
+      color: var(--ink-2);
+    }
+
+    .modal-foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* Editorial Pro CTA Section */
@@ -1095,7 +1404,7 @@
 
     .pro-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -1104,19 +1413,58 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      padding: 13px 14px;
+      padding: 14px 15px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: var(--surface-2);
       transition: border-color 140ms ease, background 140ms ease;
-      text-decoration: none;
       color: inherit;
     }
 
     .pro-card:hover {
       border-color: var(--accent);
       background: var(--surface);
-      text-decoration: none;
+    }
+
+    .pro-card-spec {
+      margin-top: 6px;
+      font-size: 11.2px;
+      font-family: var(--font-mono);
+      color: var(--ink-3);
+    }
+
+    .pro-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .pro-card-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pro-preview-link {
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
+      color: var(--ink-2);
+      font-size: 11.8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .pro-preview-link:hover {
+      color: var(--accent);
     }
 
     .pro-card-title {
@@ -1131,17 +1479,6 @@
       font-size: 11.8px;
       color: var(--ink-2);
       line-height: 1.45;
-    }
-
-    .pro-card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--accent);
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
     }
 
     /* Footer */
@@ -1225,6 +1562,19 @@
       }
       .pro-grid {
         grid-template-columns: minmax(0, 1fr);
+      }
+      .bridge-checklist, .spec-stat-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ppt-swatch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .modal-backdrop {
+        padding: 10px;
+      }
+      .modal-head, .modal-tabs, .modal-body, .modal-foot {
+        padding-left: 14px;
+        padding-right: 14px;
       }
       .wf-row {
         grid-template-columns: 98px minmax(0, 1fr) 70px;
@@ -1374,12 +1724,28 @@
             </div>
           </div>
 
-          <div class="inline-pro-hint" role="note" aria-label="年终奖与个人财务完整离线版推荐">
-            <span class="inline-pro-hint-text">💡 需要含 12 个月流水/资产负债/年终奖全自动公式的本地离线版？</span>
-            <span class="inline-pro-hint-links">
-              <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1rZg==" target="_blank" rel="noopener noreferrer">《清序 2027》¥29.9 →</a>
-              <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
-            </span>
+          <div class="inline-pro-hint" role="region" aria-label="算完即导出 Excel/WPS 完整离线版">
+            <div class="bridge-top">
+              <div class="inline-pro-hint-text">
+                <div id="b-bridge-headline" class="bridge-headline">算完即导出 Excel/WPS 完整版 · 落到 2027 全年薪资与流水账自动复用</div>
+                <div class="bridge-sub">核心计算器永久 MIT 免费；如需 <strong>3 套原生 .xlsx（12 张联动表 · 4,356 条公式，零 VBA 宏不报 #NAME?）</strong> 或 <strong>《清序 2027》26 页 635 跳转手账 + 离线看板</strong>，面包多微信/支付宝付款即自动秒发 ZIP：</div>
+              </div>
+              <div class="inline-pro-hint-links">
+                <button type="button" class="inline-pro-link preview-btn" data-open-preview="finance-xlsx">🔍 预览真实表格与公式结构</button>
+                <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1sbA==" target="_blank" rel="noopener noreferrer">财务 3合1 Excel ¥29.9 →</a>
+                <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1rZg==" target="_blank" rel="noopener noreferrer">《清序 2027》¥29.9 →</a>
+                <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
+              </div>
+            </div>
+            <details class="bridge-details">
+              <summary>展开查看付款后立即获得的完整文件与公式数量（100% 现货零宏）</summary>
+              <ul class="bridge-checklist">
+                <li><strong>01-流水账与月度利润现金流仪表板.xlsx</strong>（4 张表 · 815 条公式 · 4 账户自动对账 + 12 个月 P&amp;L）</li>
+                <li><strong>02-2027 新个税工资表与五险一金系统.xlsx</strong>（4 张表 · 1,075 条公式 · 7 级累计预扣法 + A4 工资条）</li>
+                <li><strong>03-2027 进销存与电商库存预警表.xlsx</strong>（4 张表 · 2,466 条公式 · SKU 自动带出 + 4 级红绿灯预警）</li>
+                <li><strong>《清序 2027》42 文件套装</strong>（26 页 635 跳转平板手账 PDF + 8 页 A4 打印 + 55KB 离线财务看板 + 36 枚贴纸）</li>
+              </ul>
+            </details>
           </div>
 
           <div class="card">
@@ -1615,18 +1981,34 @@
             </div>
           </div>
 
-          <div class="inline-pro-hint" role="note" aria-label="电商多 SKU 离线工作台推荐">
-            <span class="inline-pro-hint-text">💡 需要抖店/拼多多/天猫/TikTok 多 SKU 真实净利与退货损耗完整离线工作台？</span>
-            <span class="inline-pro-hint-links">
-              <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1sag==" target="_blank" rel="noopener noreferrer">电商 ROI 工作台 ¥39.9 →</a>
-              <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
-            </span>
+          <div class="inline-pro-hint" role="region" aria-label="算完即导出多 SKU 热力矩阵与 Excel 批量模板">
+            <div class="bridge-top">
+              <div class="inline-pro-hint-text">
+                <div id="r-bridge-headline" class="bridge-headline">单品算清保本线 · 整店多 SKU 如何一键排雷并导出零乱码 Excel/CSV？</div>
+                <div class="bridge-sub">升级 <strong>2027 电商全平台利润与保本 ROI 离线工作台</strong>：内置 <strong>双维 7×7 红绿灯热力矩阵</strong>（客单价×退货率 &amp; 退货率×ROAS）+ <strong>3 套 UTF-8 BOM Excel 模板（18 款实盘 SKU）</strong>，双击本地断网运行不泄底价：</div>
+              </div>
+              <div class="inline-pro-hint-links">
+                <button type="button" class="inline-pro-link preview-btn" data-open-preview="ecom-roi">🔍 预览 7×7 热力矩阵与文件清单</button>
+                <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1sag==" target="_blank" rel="noopener noreferrer">电商 ROI 工作台 ¥39.9 →</a>
+                <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1raw==" target="_blank" rel="noopener noreferrer">OfflineSheetPro ¥29.9 →</a>
+                <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
+              </div>
+            </div>
+            <details class="bridge-details">
+              <summary>展开查看电商工作台 + 对账工具箱完整交付清单（微信/支付宝秒发）</summary>
+              <ul class="bridge-checklist">
+                <li><strong>01-电商全平台利润与保本 ROI 工作台.html</strong>（7 平台费率 + 双维 7×7 交互 SVG 热力矩阵 + 多 SKU 排雷表）</li>
+                <li><strong>3 套 UTF-8 BOM 零乱码 Excel CSV 模板</strong>（女装高退货 6 款 + 3C 标品 6 款 + TikTok/FBA 跨境 6 款，共 18 款）</li>
+                <li><strong>OfflineSheetPro v1.0 离线表格工具箱</strong>（多表智能合并去重 + GBK 乱码修复 + 财务脱敏，附 3 份实测样本）</li>
+                <li><strong>2027 财务 3合1 原生 .xlsx</strong>（含 2,466 条公式的电商进销存 5 渠道毛利与断货红绿灯预警表，全家桶直含）</li>
+              </ul>
+            </details>
           </div>
 
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">退货率悬崖曲线（0% → 60% 发货后退货率 vs 真实保本 ROAS）</h2>
-              <span class="card-meta">固定当前定价、秒退、仅退款与扣点</span>
+              <button id="r-copy-btn" type="button" class="btn-ghost">复制本单 ROAS 诊断摘要</button>
             </div>
             <div class="chart-box">
               <svg id="r-chart-svg" viewBox="0 0 680 235" role="img" aria-label="电商退货率悬崖曲线图"></svg>
@@ -1878,18 +2260,37 @@
           </div>
         </div>
 
-        <div class="inline-pro-hint" role="note" aria-label="ATS 简历与多 Offer 谈薪离线工具推荐">
-          <span class="inline-pro-hint-text">💡 需要 ATS 简历诊断 + A4 模板 + 多 Offer 谈薪全套离线工具？</span>
-          <span class="inline-pro-hint-links">
-            <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1saw==" target="_blank" rel="noopener noreferrer">《薪跃 2027》¥29.9 →</a>
-            <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
-          </span>
+        <div class="inline-pro-hint" role="region" aria-label="跳槽春招与年终述职离线完整版">
+          <div class="bridge-top">
+            <div class="inline-pro-hint-text">
+              <div id="o-bridge-headline" class="bridge-headline">Offer 算清底牌 · 下一步用 A4 不跑版简历 + 离线 JD 诊断 + 述职 PPT 拿下高薪？</div>
+              <div class="bridge-sub">买断 <strong>《薪跃 2027》完整离线系统</strong>（3 套单页 A4 简历 + 离线 ATS 关键词体检 + 3 Offer 横评 + 40 例 STAR 词库 PDF），或跨年急用 <strong>5 套 50 页原生年终述职 PPT</strong>：</div>
+            </div>
+            <div class="inline-pro-hint-links">
+              <button type="button" class="inline-pro-link preview-btn" data-open-preview="xinyue">🔍 预览简历模板与 5 套 PPT</button>
+              <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1saw==" target="_blank" rel="noopener noreferrer">《薪跃 2027》¥29.9 →</a>
+              <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1raQ==" target="_blank" rel="noopener noreferrer">述职 PPT 5套50页 ¥19.9 →</a>
+              <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
+            </div>
+          </div>
+          <details class="bridge-details">
+            <summary>展开查看《薪跃 2027》+ 年终述职 PPT 完整交付清单（一次买断零月费）</summary>
+            <ul class="bridge-checklist">
+              <li><strong>3 套单页 A4 不跑版简历模板</strong>（投行极简 / 硅谷双栏 / 中英双语，单页占比实时监测 + 无损导出 PDF）</li>
+              <li><strong>离线 ATS 岗位 JD 诊断引擎</strong>（粘贴中英 JD 秒出 0–100 匹配分，揪出“负责/参与”弱动词与缺失技能词）</li>
+              <li><strong>40 例 STAR 量化改写词库 PDF</strong>（研发 AI / 产品 / 运营电商 / 数据财务销售 / 2027 春招 5 赛道对照）</li>
+              <li><strong>2026–2027 年终述职 PPT 5 套 50 页 .pptx</strong>（高管 / 运营 / 研发 / 财务 / 销售 5 风格 + 12 组原生可编辑图表）</li>
+            </ul>
+          </details>
         </div>
 
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">双 Offer 全维度税后精算对比表</h2>
-            <span id="o-winner-tags" class="card-meta"></span>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span id="o-winner-tags" class="card-meta"></span>
+              <button id="o-copy-btn" type="button" class="btn-ghost">复制双 Offer 精算结论</button>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -1967,14 +2368,15 @@
             <span class="badge badge-green">立省 ¥109.5</span>
           </div>
           <p class="bundle-desc">
-            一次打包带走全部 6 款现货离线套件：《清序 2027》超链接手账与财务看板 + 电商多 SKU 7×7 热力矩阵工作台 +《薪跃 2027》ATS 简历与 3 Offer 系统 + 中小企业财务 Excel/WPS 3合1 + 年终述职 PPT 5套50页 + OfflineSheetPro 离线表格自动化工具箱。
+            一次打包带走全部 6 款现货离线套件：《清序 2027》超链接手账与财务看板 + 电商多 SKU 7×7 热力矩阵工作台 +《薪跃 2027》ATS 简历与 3 Offer 系统 + 中小企业财务 Excel/WPS 3合1（4,356 条原生公式）+ 年终述职 PPT 5套50页 + OfflineSheetPro 离线表格自动化工具箱。
           </p>
         </div>
         <div class="bundle-price-box">
           <div class="price-stack">
             <div class="price-now num">¥69.9</div>
-            <div class="price-old num"><s>¥179.4</s> 一次买断 · 永久离线</div>
+            <div class="price-old num"><s>¥179.4</s> 一次买断 · 微信/支付宝秒发</div>
           </div>
+          <button type="button" class="btn-ghost" data-open-preview="finance-xlsx">预览全部 6 款清单</button>
           <a class="btn-primary" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">
             前往面包多获取全家桶 →
           </a>
@@ -1982,39 +2384,123 @@
       </div>
 
       <div class="pro-grid">
-        <a class="pro-card" href="https://mbd.pub/o/bread/YZaZmZ1rZg==" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="pro-card-title">《清序 2027》超链接手账 + 离线财务看板</div>
-            <div class="pro-card-desc">26 页 GoodNotes 超链接 PDF（635 跳转点）+ 离线记账/攒钱/年终奖看板 + 8 页 A4 打印</div>
-          </div>
-          <div class="pro-card-foot"><span class="num">¥29.9</span><span>单品获取 →</span></div>
-        </a>
-
-        <a class="pro-card" href="https://mbd.pub/o/bread/YZaZmZ1sag==" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="pro-card-title">2027 电商全平台利润与保本 ROI 工作台</div>
-            <div class="pro-card-desc">多 SKU 排雷对比 + 双维 7×7 红绿灯热力矩阵（定价×退货 / 退货×ROAS）+ 零乱码 Excel 模板</div>
-          </div>
-          <div class="pro-card-foot"><span class="num">¥39.9</span><span>单品获取 →</span></div>
-        </a>
-
-        <a class="pro-card" href="https://mbd.pub/o/bread/YZaZmZ1saw==" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="pro-card-title">《薪跃 2027》ATS 简历与多 Offer 精算系统</div>
-            <div class="pro-card-desc">3 套单页 A4 不跑版简历模板 + 离线 JD 关键词体检 + 3 Offer 横评 + 40 例 STAR 词库 PDF</div>
-          </div>
-          <div class="pro-card-foot"><span class="num">¥29.9</span><span>单品获取 →</span></div>
-        </a>
-
-        <a class="pro-card" href="https://mbd.pub/o/bread/YZaZmZ1sbA==" target="_blank" rel="noopener noreferrer">
+        <div class="pro-card">
           <div>
             <div class="pro-card-title">2027 中小企业财务表格 3合1 (Excel/WPS)</div>
-            <div class="pro-card-desc">流水损益看板 + 2027 新个税全自动工资表 + 进销存周转预警表，纯原生公式零 VBA 宏</div>
+            <div class="pro-card-desc">流水损益看板 + 2027 新个税 7 级自动工资表 + 电商进销存红绿灯预警，纯原生通用公式零 VBA 宏。</div>
+            <div class="pro-card-spec">3 份原生 .xlsx · 12 张联动表 · 4,356 条公式</div>
           </div>
-          <div class="pro-card-foot"><span class="num">¥29.9</span><span>单品获取 →</span></div>
-        </a>
+          <div class="pro-card-foot">
+            <span class="num text-accent">¥29.9</span>
+            <span class="pro-card-actions">
+              <button type="button" class="pro-preview-link" data-open-preview="finance-xlsx">预览结构</button>
+              <a href="https://mbd.pub/o/bread/YZaZmZ1sbA==" target="_blank" rel="noopener noreferrer">单品获取 →</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="pro-card">
+          <div>
+            <div class="pro-card-title">2027 电商全平台利润与保本 ROI 工作台</div>
+            <div class="pro-card-desc">7 平台费率 + 双维 7×7 红绿灯热力矩阵（定价×退货 / 退货×ROAS）+ 多 SKU 排雷表 + 零乱码 CSV。</div>
+            <div class="pro-card-spec">1 套离线工作台 + 3 套 CSV 模板（18 款实盘 SKU）</div>
+          </div>
+          <div class="pro-card-foot">
+            <span class="num text-accent">¥39.9</span>
+            <span class="pro-card-actions">
+              <button type="button" class="pro-preview-link" data-open-preview="ecom-roi">预览结构</button>
+              <a href="https://mbd.pub/o/bread/YZaZmZ1sag==" target="_blank" rel="noopener noreferrer">单品获取 →</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="pro-card">
+          <div>
+            <div class="pro-card-title">《薪跃 2027》ATS 简历与多 Offer 精算系统</div>
+            <div class="pro-card-desc">3 套单页 A4 不跑版简历模板 + 离线 JD 关键词体检 + 3 Offer 横评 + 40 例 STAR 量化改写词库 PDF。</div>
+            <div class="pro-card-spec">3 套 A4 模板 + 离线 ATS + 40 例 STAR PDF</div>
+          </div>
+          <div class="pro-card-foot">
+            <span class="num text-accent">¥29.9</span>
+            <span class="pro-card-actions">
+              <button type="button" class="pro-preview-link" data-open-preview="xinyue">预览结构</button>
+              <a href="https://mbd.pub/o/bread/YZaZmZ1saw==" target="_blank" rel="noopener noreferrer">单品获取 →</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="pro-card">
+          <div>
+            <div class="pro-card-title">《清序 2027》超链接手账 + 离线财务看板</div>
+            <div class="pro-card-desc">26 页 GoodNotes 超链接 PDF + 单文件离线记账/攒钱/年终奖看板 + 8 页 A4 打印 + 36 枚透明贴纸。</div>
+            <div class="pro-card-spec">42 个校验文件 · 635 跳转点 · 3.43 MB ZIP</div>
+          </div>
+          <div class="pro-card-foot">
+            <span class="num text-accent">¥29.9</span>
+            <span class="pro-card-actions">
+              <button type="button" class="pro-preview-link" data-open-preview="qingxu">预览结构</button>
+              <a href="https://mbd.pub/o/bread/YZaZmZ1rZg==" target="_blank" rel="noopener noreferrer">单品获取 →</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="pro-card">
+          <div>
+            <div class="pro-card-title">2026–2027 高定年终述职 PPT 5套50页</div>
+            <div class="pro-card-desc">覆盖高管战略 / 运营复盘 / 研发架构 / 金融财务 / 销售冲刺 5 套独立视觉，全原生可编辑图表。</div>
+            <div class="pro-card-spec">5 套 16:9 原生 .pptx · 共 50 页 · 12 组图表</div>
+          </div>
+          <div class="pro-card-foot">
+            <span class="num text-accent">¥19.9</span>
+            <span class="pro-card-actions">
+              <button type="button" class="pro-preview-link" data-open-preview="ppt-50">预览结构</button>
+              <a href="https://mbd.pub/o/bread/YZaZmZ1raQ==" target="_blank" rel="noopener noreferrer">单品获取 →</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="pro-card">
+          <div>
+            <div class="pro-card-title">OfflineSheetPro 离线表格自动化工具箱</div>
+            <div class="pro-card-desc">断网双击运行：多表合并去重、GBK 乱码一键修复、敏感流水脱敏与按列拆分，告别云端泄露。</div>
+            <div class="pro-card-spec">单文件 HTML 4 大模块 + 3 份实测样本 CSV</div>
+          </div>
+          <div class="pro-card-foot">
+            <span class="num text-accent">¥29.9</span>
+            <span class="pro-card-actions">
+              <button type="button" class="pro-preview-link" data-open-preview="offlinesheet">预览结构</button>
+              <a href="https://mbd.pub/o/bread/YZaZmZ1raw==" target="_blank" rel="noopener noreferrer">单品获取 →</a>
+            </span>
+          </div>
+        </div>
       </div>
     </section>
+
+    <!-- ==================== INTERACTIVE SAMPLE PREVIEW MODAL ==================== -->
+    <div id="samplePreviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <h3 id="previewModalTitle">现货离线套件 · 真实文件清单与结构预览</h3>
+          <button id="previewModalClose" type="button" class="modal-close" aria-label="关闭预览弹窗">✕</button>
+        </div>
+        <div class="modal-tabs" role="tablist" aria-label="切换预览套件">
+          <button type="button" class="modal-tab active" data-preview-tab="finance-xlsx">财务 3合1 Excel (¥29.9)</button>
+          <button type="button" class="modal-tab" data-preview-tab="ecom-roi">电商 ROI 工作台 (¥39.9)</button>
+          <button type="button" class="modal-tab" data-preview-tab="xinyue">薪跃 2027 求职 (¥29.9)</button>
+          <button type="button" class="modal-tab" data-preview-tab="qingxu">清序 2027 手账 (¥29.9)</button>
+          <button type="button" class="modal-tab" data-preview-tab="ppt-50">述职 PPT 5套50页 (¥19.9)</button>
+          <button type="button" class="modal-tab" data-preview-tab="offlinesheet">OfflineSheetPro (¥29.9)</button>
+        </div>
+        <div id="previewModalBody" class="modal-body"></div>
+        <div class="modal-foot">
+          <div id="previewModalNote" class="modal-foot-note">微信 / 支付宝付款后面包多自动秒发完整 ZIP，100% 离线永久复用、零续费。</div>
+          <div class="modal-foot-actions">
+            <a id="previewSingleCta" class="btn-ghost" href="https://mbd.pub/o/bread/YZaZmZ1sbA==" target="_blank" rel="noopener noreferrer">获取单品 ¥29.9 →</a>
+            <a id="previewBundleCta" class="btn-primary" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（立省 ¥109.5）→</a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <footer class="footer">
       <div>
@@ -2325,6 +2811,13 @@
       $('b-kpi-net').textContent = fmtYuan(rec.bestAnnualNetCash, 2);
       $('b-kpi-net-sub').textContent = `税前总收入 ${fmtYuan(res.input.grossTotal)}`;
 
+      const bBridge = $('b-bridge-headline');
+      if (bBridge) {
+        bBridge.textContent = rec.savedVsWorst > 0.01
+          ? `本次测算立省 ${fmtYuan(rec.savedVsWorst, 2)} · 算完即导出 Excel/WPS 完整版，落到 2027 全年薪资与流水账自动复用`
+          : `2027 年终奖税筹已算清 · 算完即导出 3 套原生 Excel/WPS 完整版（12 表 4,356 条公式）全年复用`;
+      }
+
       // 3-Plan Comparison Table
       const rows = [
         {
@@ -2449,6 +2942,7 @@
 
     // ==================== TAB 2: E-COMMERCE ROAS CALCULATOR ====================
     let currentPlatform = 'douyin';
+    let lastRoasEcon = null;
 
     function loadRoasPreset(platformId) {
       const preset = PLATFORM_PRESETS[platformId] || PLATFORM_PRESETS.douyin;
@@ -2650,6 +3144,14 @@
       $('r-kpi-profit').textContent = fmtSignedYuan(c.netProfitPaid, 2);
       $('r-kpi-profit').className = `kpi-val num ${c.netProfitPaid < -0.01 ? 'text-red' : 'text-green'}`;
       $('r-kpi-profit-sub').textContent = `含 ${econ.input.organicSharePct}% 自然流月净利 ${fmtSignedYuan(c.monthlyProfit)}`;
+      lastRoasEcon = econ;
+
+      const rBridge = $('r-bridge-headline');
+      if (rBridge) {
+        rBridge.textContent = Number.isFinite(m.breakevenRoas)
+          ? `${p.name} 真实保本 ROAS ${m.breakevenRoas.toFixed(2)}（伪保本 ${fmtRoas(m.naiveBreakevenRoas)}）· 需要全店多 SKU 7×7 热力矩阵 + 零乱码 CSV 模板？`
+          : `${p.name} 当前退货率已触发死单警告 · 用 7×7 客单价×退货率热力矩阵快速找出扭亏盈亏点`;
+      }
 
       // Waterfall breakdown
       $('r-wf-meta').textContent = `单笔支付 GMV ${fmtYuan(c.grossGmv, 2)} → 有效实收 ${fmtYuan(c.effectiveRev, 2)}`;
@@ -2731,7 +3233,36 @@
       updateRoas();
     });
 
+    async function copyTextSafe(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    }
+
+    $('r-copy-btn').addEventListener('click', async () => {
+      if (!lastRoasEcon) return;
+      const e = lastRoasEcon;
+      const summary = [
+        `【2027 电商真实保本 ROAS 诊断摘要 · ${e.preset.name}】`,
+        `售价 ${e.preset.symbol}${e.input.priceLocal}（折合 ¥${e.cny.grossGmv.toFixed(2)}），发货后退货率 ${e.input.returnRatePct}%，秒退 ${e.input.cancelRatePct}%，仅退款 ${e.input.refundOnlyRatePct}%，退货稀释倍数 ${Number.isFinite(e.rates.returnMultiplier) ? e.rates.returnMultiplier.toFixed(2) + 'x' : '∞'}。`,
+        `• 伪保本 ROAS：${fmtRoas(e.metrics.naiveBreakevenRoas)} → 真实保本 ROAS：${fmtRoas(e.metrics.breakevenRoas)}（最高保本 CPA ¥${e.cny.maxBreakevenCpa.toFixed(2)}）`,
+        `• 当前实投 ROAS：${fmtRoas(e.metrics.impliedRoas)}，单笔纯付费净利 ${fmtSignedYuan(e.cny.netProfitPaid, 2)}，含 ${e.input.organicSharePct}% 自然流月净利预估 ${fmtSignedYuan(e.cny.monthlyProfit)}（状态：${e.metrics.statusLabel}）。`,
+      ].join('\n');
+      await copyTextSafe(summary);
+      const btn = $('r-copy-btn');
+      btn.textContent = '✓ 已复制诊断摘要';
+      setTimeout(() => { btn.textContent = '复制本单 ROAS 诊断摘要'; }, 1800);
+    });
+
     // ==================== TAB 3: OFFER COMPARATOR ====================
+    let lastOfferCmp = null;
     const OFFER_PRESETS = {
       sh_bigtech: {
         a: {
@@ -2962,9 +3493,15 @@
       const aIn = readOfferForm('oa', 'a');
       const bIn = readOfferForm('ob', 'b');
       const cmp = compareOffers([aIn, bIn]);
+      lastOfferCmp = cmp;
       const resA = cmp.results[0];
       const resB = cmp.results[1];
       const diffB = cmp.comparisons[1];
+
+      const oBridge = $('o-bridge-headline');
+      if (oBridge) {
+        oBridge.textContent = `B 相对 A 税后现金 ${fmtSignedYuan(diffB.netCashDiff)}/年（谈薪 +15% 底线 ${fmtYuan(diffB.reqMonthlyPlus15)}/月）· 配套 A4 不跑版简历 + ATS 诊断 + 述职 PPT？`;
+      }
 
       // Bonus trap check
       const traps = [resA, resB].filter((r) => r.tax.bonusTrapWarning);
@@ -3088,6 +3625,258 @@
         setOfferForm('ob', preset.b);
         updateOffer();
       });
+    });
+
+    $('o-copy-btn').addEventListener('click', async () => {
+      if (!lastOfferCmp) return;
+      const a = lastOfferCmp.results[0];
+      const b = lastOfferCmp.results[1];
+      const d = lastOfferCmp.comparisons[1];
+      const summary = [
+        `【2027 双 Offer 税后总包对比摘要】`,
+        `• ${a.input.name}：税后现金 ${fmtYuan(a.net.annualNetCash)}，双边公积金 ${fmtYuan(a.deductions.annualBilateralFund)}，总财富 ${fmtYuan(a.net.annualTotalNetWealth)}，真实时薪 ¥${a.net.effectiveHourlyNetCash.toFixed(1)}/h`,
+        `• ${b.input.name}：税后现金 ${fmtYuan(b.net.annualNetCash)}，双边公积金 ${fmtYuan(b.deductions.annualBilateralFund)}，总财富 ${fmtYuan(b.net.annualTotalNetWealth)}，真实时薪 ¥${b.net.effectiveHourlyNetCash.toFixed(1)}/h`,
+        `• 差额（B 相对 A）：税后现金 ${fmtSignedYuan(d.netCashDiff)}（${d.netCashDiffPct >= 0 ? '+' : ''}${d.netCashDiffPct.toFixed(1)}%），总财富 ${fmtSignedYuan(d.netWealthDiff)}，谈薪底牌月薪 Base：持平 ${fmtYuan(d.reqMonthlyBreakEven)} / +15% ${fmtYuan(d.reqMonthlyPlus15)} / +25% ${fmtYuan(d.reqMonthlyPlus25)}。`,
+      ].join('\n');
+      await copyTextSafe(summary);
+      const btn = $('o-copy-btn');
+      btn.textContent = '✓ 已复制对比结论';
+      setTimeout(() => { btn.textContent = '复制双 Offer 精算结论'; }, 1800);
+    });
+
+    // ==================== INTERACTIVE SAMPLE PREVIEW MODAL ====================
+    const PREVIEW_PACKS = {
+      'finance-xlsx': {
+        title: '2027 中小企业与工作室财务表格 3合1（Excel / WPS 原生零报错）',
+        price: '¥29.9',
+        url: 'https://mbd.pub/o/bread/YZaZmZ1sbA==',
+        stats: [
+          { k: '原生表格数量', v: '3 套 .xlsx · 12 张联动表' },
+          { k: '实测自动公式', v: '4,356 条（零 VBA 宏）' },
+          { k: '软件兼容性', v: 'Excel 2016–365 & WPS 全版' },
+        ],
+        tree: [
+          '2027-中小企业与工作室财务全自动Excel-WPS原生模板3合1-v1.0.zip',
+          '├── 01-2027全自动流水账与月度利润现金流仪表板.xlsx   (4 表 · 815 公式 · 4账户对账 + 12月P&L)',
+          '├── 02-2027新个税工资表与五险一金自动核算系统.xlsx   (4 表 · 1,075 公式 · 7级累计预扣 + A4工资条)',
+          '├── 03-2027进销存与电商库存周转预警表.xlsx           (4 表 · 2,466 公式 · SKU自动带出 + 5渠道毛利)',
+          '└── 使用说明.txt                                     (淡黄底蓝字=填报区 · 白灰底=自动公式区)',
+        ].join('\n'),
+        sampleTitle: '真实表格录入与公式联动结构示例（纯 SUMIFS / VLOOKUP / IF / ROUND，零 #NAME?）',
+        sampleHtml: `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>字段区域</th><th>填写 / 公式示例</th><th>自动联动结果</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="badge badge-amber">淡黄底手工区</span> 工资 / 城市五险一金比例</td><td class="num">月薪 ¥18,000 · 社保 10.5% · 公积金 12%</td><td>自动更新全员代扣与公司用人总成本</td></tr>
+                <tr><td><span class="badge badge-accent">公式锁定区</span> 7 级累计预扣法个税</td><td class="num">IF + MAX + ROUND 分段速算扣除</td><td>跨档位零误差，直出 A4 可裁切工资条</td></tr>
+                <tr><td><span class="badge badge-green">预警仪表板</span> 进销存安全库存红绿灯</td><td class="num">SUMIFS 汇总入/出库对比安全库存线</td><td>自动亮起 断货停售 / 急需补货 / 积压 / 健康</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+      },
+      'ecom-roi': {
+        title: '2027 电商全平台利润与保本 ROI 离线精算工作台 v1.0',
+        price: '¥39.9',
+        url: 'https://mbd.pub/o/bread/YZaZmZ1sag==',
+        stats: [
+          { k: '核心交互模块', v: '双维 7×7 SVG 热力矩阵' },
+          { k: '预置实战模板', v: '3 套 CSV · 18 款行业 SKU' },
+          { k: '运行与隐私', v: '单文件断网运行 · 零上传' },
+        ],
+        tree: [
+          '2027-电商全平台利润与保本ROI精算工作台-v1.0.zip',
+          '├── 01-2027电商全平台利润与保本ROI精算工作台.html    (7平台费率 + 双维7×7矩阵 + 多SKU批量表)',
+          '├── 00-3分钟上手说明.html & 00-使用说明-必读.txt',
+          '└── 02-Excel批量导入模板/ (UTF-8 BOM 打开中文零乱码)',
+          '    ├── 01-女装服饰高退货率示例-抖店天猫.csv         (6 款实战 SKU)',
+          '    ├── 02-3C标品与日用低退货示例-拼多多淘宝.csv     (6 款实战 SKU)',
+          '    └── 03-TikTok东南亚美区与Amazon跨境示例.csv      (6 款跨境 SKU)',
+        ].join('\n'),
+        sampleTitle: '完整版内置「退货率 × 实投 ROAS」红绿灯热力矩阵示意（点击任意格子一键回填调参）',
+        sampleHtml: `
+          <div class="mini-heat">
+            <span class="mh-head">退货\\ROAS</span><span class="mh-head">3.0</span><span class="mh-head">4.0</span><span class="mh-head">5.0</span><span class="mh-head">6.0</span><span class="mh-head">7.0</span>
+            <span class="mh-head">20%</span><span class="mh-a">+¥2.1</span><span class="mh-g">+¥18.7</span><span class="mh-g">+¥28.6</span><span class="mh-g">+¥35.2</span><span class="mh-g">+¥39.9</span>
+            <span class="mh-head">30%</span><span class="mh-r">-¥12.4</span><span class="mh-a">+¥4.2</span><span class="mh-g">+¥14.1</span><span class="mh-g">+¥20.7</span><span class="mh-g">+¥25.4</span>
+            <span class="mh-head">42%</span><span class="mh-r">-¥30.4</span><span class="mh-r">-¥13.8</span><span class="mh-r">-¥3.9</span><span class="mh-a">+¥2.8</span><span class="mh-g">+¥7.5</span>
+            <span class="mh-head">50%</span><span class="mh-r">-¥43.1</span><span class="mh-r">-¥26.5</span><span class="mh-r">-¥16.6</span><span class="mh-r">-¥9.9</span><span class="mh-r">-¥5.2</span>
+          </div>
+        `,
+      },
+      xinyue: {
+        title: '《薪跃 2027》ATS 简历排版 + JD 诊断 + 多 Offer 精算系统',
+        price: '¥29.9',
+        url: 'https://mbd.pub/o/bread/YZaZmZ1saw==',
+        stats: [
+          { k: 'A4 简历模板', v: '3 套单页不跑版 + 无损 PDF' },
+          { k: '离线诊断引擎', v: 'JD 匹配分 + 弱动词标红' },
+          { k: '附赠印刷级 PDF', v: '5 赛道 40 例 STAR 改写' },
+        ],
+        tree: [
+          '薪跃2027-ATS简历排版与Offer精算通关系统-v1.0.zip',
+          '├── 01-薪跃2027-简历排版与Offer税后精算工作台.html   (A4排版 + 离线ATS体检 + 3 Offer 横评)',
+          '├── 02-2027高转化简历与面试STAR量化改写词库-40例.pdf (研发AI/产品/运营/数分/2027春招)',
+          '└── 00-3分钟上手指南.html & 00-使用说明-必读.txt',
+        ].join('\n'),
+        sampleTitle: '40 例 STAR 量化改写词库节选（告别“负责/参与/协助”弱动词）',
+        sampleHtml: `
+          <div style="display:grid;gap:8px;font-size:12.2px;">
+            <div style="padding:8px 10px;border-radius:8px;background:var(--red-bg);border:1px solid var(--red-border);">
+              <strong class="text-red">低效原句：</strong>负责公司核心下单接口开发，配合团队完成了性能优化。
+            </div>
+            <div style="padding:8px 10px;border-radius:8px;background:var(--green-bg);border:1px solid var(--green-border);">
+              <strong class="text-green">STAR 量化改写：</strong>主导大促下单链路异步化重构，通过 Redis 热点分片与慢查询治理，支撑 38,000 QPS 峰值零故障，P99 响应耗时由 740ms 降至 88ms。
+            </div>
+          </div>
+        `,
+      },
+      qingxu: {
+        title: '《清序 2027》超链接电子手账 + 离线财务记账看板全能系统',
+        price: '¥29.9',
+        url: 'https://mbd.pub/o/bread/YZaZmZ1rZg==',
+        stats: [
+          { k: '平板超链接 PDF', v: '26 页 · 635 个真实跳转点' },
+          { k: '离线财务看板', v: '55KB 单文件 + CSV/JSON 导出' },
+          { k: '打印与贴纸', v: '8 页 A4 打印 + 36 枚透明 PNG' },
+        ],
+        tree: [
+          '2027-极简财务与年度手账全能系统-v1.0.zip  (3.43 MB · 42 个校验文件 · UTF-8 无乱码)',
+          '├── 01-平板超链接电子手账-2027全功能版.pdf           (26页横向 · 635可点链接 · 2027全节假日)',
+          '├── 02-A4极简可打印套装-手账与攒钱打卡.pdf           (8页省墨A4 · 52周¥13,780涂色海报/月流水)',
+          '├── 03-离线交互财务记账与年终奖税后精算看板.html     (12月收支柱图 + 资产负债 + 订阅止损器)',
+          '├── 04-原创极简手账电子贴纸包-36枚透明PNG/           (36枚 360×360 RGBA 免抠贴纸 + 总览图)',
+          '└── 00-3分钟上手使用指南.html & 00-使用说明-必读.txt',
+        ].join('\n'),
+        sampleTitle: '全设备无缝覆盖（GoodNotes / Notability / 享做笔记 / 浏览器 / A4 打印）',
+        sampleHtml: `
+          <div style="font-size:12.2px;color:var(--ink-2);line-height:1.6;">
+            采用 SIL OFL 1.1 开源商用字体（Noto Sans SC）原创排版，2027 丁未年日历精准标注元旦、除夕、春节、清明、五一、端午、中秋与国庆节假日；离线财务看板内置 52 周互动攒钱矩阵与年终奖盲区精算，支持随时导出 UTF-8 BOM CSV 供 Excel/WPS 二次分析。
+          </div>
+        `,
+      },
+      'ppt-50': {
+        title: '2026–2027 高定年终述职与新年规划 PPT 模板（5 套共 50 页）',
+        price: '¥19.9',
+        url: 'https://mbd.pub/o/bread/YZaZmZ1raQ==',
+        stats: [
+          { k: '原生 .pptx 套数', v: '5 套独立风格 · 共 50 页' },
+          { k: '内置数据图表', v: '12 组原生 OpenXML 可编辑' },
+          { k: '适用软件', v: 'PowerPoint / WPS / Keynote' },
+        ],
+        tree: [
+          '2026-2027高定年终述职PPT模板5套50页合集.zip',
+          '├── 01_深海蓝_高管战略述职版_10页.pptx       (年度KPI / 战略拆解 / 组织协同 / 2027规划)',
+          '├── 02_暖白极简_互联网运营复盘版_10页.pptx   (增长漏斗 / 渠道ROI / 爆款复盘 / Q1排期)',
+          '├── 03_暗金黑曜_研发技术架构汇报版_10页.pptx (稳定性SLA / 架构演进 / 降本增效 / 路线图)',
+          '├── 04_墨绿质感_金融财务年度总结版_10页.pptx (营收利润 / 现金流 / 预算执行 / 风控合规)',
+          '├── 05_绯红现代_销售业绩与2027冲刺版_10页.pptx (大区达成 / 大客户复盘 / 团队激励 / 冲刺目标)',
+          '└── 使用说明.txt',
+        ].join('\n'),
+        sampleTitle: '5 套独立高定视觉主题色板（每套 10 页完整逻辑闭环，直接替换数字即可上台）',
+        sampleHtml: `
+          <div class="ppt-swatch-grid">
+            <div class="ppt-swatch" style="background:#0f2744;color:#e6f0ff;">01 深海蓝<br/><span style="font-weight:400;opacity:0.85;">高管战略 · 10页</span></div>
+            <div class="ppt-swatch" style="background:#f6f3ee;color:#1f2937;">02 暖白极简<br/><span style="font-weight:400;opacity:0.8;">运营复盘 · 10页</span></div>
+            <div class="ppt-swatch" style="background:#18181b;color:#f4c56a;">03 暗金黑曜<br/><span style="font-weight:400;opacity:0.88;">研发架构 · 10页</span></div>
+            <div class="ppt-swatch" style="background:#0f3329;color:#d1fae5;">04 墨绿质感<br/><span style="font-weight:400;opacity:0.85;">金融财务 · 10页</span></div>
+            <div class="ppt-swatch" style="background:#7f1d1d;color:#fee2e2;">05 绯红现代<br/><span style="font-weight:400;opacity:0.85;">销售冲刺 · 10页</span></div>
+          </div>
+        `,
+      },
+      offlinesheet: {
+        title: 'OfflineSheetPro v1.0 离线表格自动化与财务对账工具箱',
+        price: '¥29.9',
+        url: 'https://mbd.pub/o/bread/YZaZmZ1raw==',
+        stats: [
+          { k: '核心处理模块', v: '4 大零联网批处理引擎' },
+          { k: '自带实测样本', v: '3 份 CSV（含真实 GBK）' },
+          { k: '数据安全', v: '100% 本地浏览器内存运行' },
+        ],
+        tree: [
+          'OfflineSheetPro_离线表格自动化工具箱_v1.zip',
+          '├── OfflineSheetPro_v1.html    (纯单文件零联网 HTML · Chrome/Edge/Safari 双击即用)',
+          '├── 示例数据/                  (3 份实测演示 CSV，含国内电商/银行常见 GBK 编码样本)',
+          '└── 使用说明.txt',
+        ].join('\n'),
+        sampleTitle: '4 大高频年底结账/电商对账痛点一键本地处理（零上传流水隐私）',
+        sampleHtml: `
+          <ul class="bridge-checklist" style="margin:0;">
+            <li><strong>多表合并与主键去重</strong>：一键合并几十份订单/账单 CSV，自动对齐列头去重</li>
+            <li><strong>GBK 乱码一键转 UTF-8 BOM</strong>：彻底解决支付宝/平台导出表在 Excel 打开变乱码</li>
+            <li><strong>敏感字段自动脱敏</strong>：手机号/身份证/银行卡号一键掩码，发外包/汇报零泄密</li>
+            <li><strong>按列一键拆分与对账</strong>：按店铺/部门/月份秒拆子表，直接导出干净 Excel CSV</li>
+          </ul>
+        `,
+      },
+    };
+
+    const modalEl = $('samplePreviewModal');
+    const modalBody = $('previewModalBody');
+    const modalTitle = $('previewModalTitle');
+    const modalSingleCta = $('previewSingleCta');
+    let lastModalTrigger = null;
+
+    function renderPreviewTab(packKey) {
+      const pack = PREVIEW_PACKS[packKey] || PREVIEW_PACKS['finance-xlsx'];
+      document.querySelectorAll('[data-preview-tab]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.previewTab === packKey);
+      });
+      modalTitle.textContent = pack.title;
+      modalSingleCta.href = pack.url;
+      modalSingleCta.textContent = `获取本单品 ${pack.price} →`;
+      modalBody.innerHTML = `
+        <div class="spec-stat-row">
+          ${pack.stats
+            .map(
+              (s) =>
+                `<div class="spec-stat"><div class="spec-stat-k">${esc(s.k)}</div><div class="spec-stat-v num">${esc(s.v)}</div></div>`
+            )
+            .join('')}
+        </div>
+        <pre class="spec-tree">${esc(pack.tree)}</pre>
+        <div class="sample-box">
+          <div class="sample-box-title">${esc(pack.sampleTitle)}</div>
+          ${pack.sampleHtml}
+        </div>
+      `;
+    }
+
+    function openPreviewModal(packKey, triggerEl) {
+      lastModalTrigger = triggerEl || document.activeElement;
+      renderPreviewTab(packKey || 'finance-xlsx');
+      modalEl.classList.add('open');
+      modalEl.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      $('previewModalClose').focus();
+    }
+
+    function closePreviewModal() {
+      modalEl.classList.remove('open');
+      modalEl.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+        lastModalTrigger.focus();
+      }
+    }
+
+    document.querySelectorAll('[data-open-preview]').forEach((btn) => {
+      btn.addEventListener('click', () => openPreviewModal(btn.dataset.openPreview, btn));
+    });
+    document.querySelectorAll('[data-preview-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => renderPreviewTab(btn.dataset.previewTab));
+    });
+    $('previewModalClose').addEventListener('click', closePreviewModal);
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closePreviewModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalEl.classList.contains('open')) {
+        closePreviewModal();
+      }
     });
 
     // ==================== INITIAL BOOT ====================
