@@ -33,3 +33,16 @@ export {
   solveRequiredMonthlySalary,
   compareOffers,
 } from './offer-engine.mjs';
+
+export {
+  SMALL_SCALE_QUARTERLY_VAT_FREE_LIMIT,
+  GENERAL_TAXPAYER_ROLLING_12M_LIMIT,
+  HR_BATCH_DEMO_ROSTER,
+  Q4_ECOM_DEMO_STORES,
+  getHrBatchDemoCsv,
+  parseBatchRosterText,
+  analyzeBatchBonusRoster,
+  exportBatchBonusCsv,
+  analyzeQ4EcomTaxReconciliation,
+  exportQ4EcomTaxCsv,
+} from './batch-yearend-engine.mjs';

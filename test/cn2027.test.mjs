@@ -1,14 +1,16 @@
 /**
  * Deterministic verification suite for cn-2027-finance-career-toolkit (Node >=20 built-in node:test)
- * 18 tests covering:
+ * 24 tests covering:
  *   - All 7 China 2027 IIT comprehensive brackets & all 6 annual bonus tax cliff blind zones
  *   - Mathematically exact global optimal bonus split vs brute-force sweep
+ *   - Batch HR Year-End Bonus 6-cliff optimizer, CSV/TSV parser & UTF-8 BOM formula-safe CSV export
+ *   - Offline Q4 E-Commerce Platform Tax Reconciliation Checker (30w/500w thresholds & CSV export)
  *   - All 7 e-commerce platform presets from first principles + 1/(1-r) return-rate cliff
  *   - Dead-SKU infinity, refund-only COGS burn, CPA mode & organic traffic blending
  *   - China 9-city social/housing fund clamping, supplementary fund, RSU equity, multi-offer & reverse solver
  *   - Full CLI end-to-end tests (--json, text, --cliffs, --curve, --compare, --a/--b, error handling)
- *   - Zero-dependency browser-isomorphic guarantee, pure 21-line SPDX MIT license & zero secret/path leaks
- *   - GitHub Pages docs/engines.mjs 1:1 source & runtime parity + docs/index.html self-containment
+ *   - Zero-dependency browser-isomorphic guarantee, pure 21-line SPDX MIT license & zero secret/path/internal-keyword leaks
+ *   - GitHub Pages docs/engines.mjs 1:1 source & runtime parity + docs/index.html self-containment & 4-tab DOM sanity
  */
 
 import test from 'node:test';
@@ -34,6 +36,16 @@ import {
   calculateOffer,
   solveRequiredMonthlySalary,
   compareOffers,
+  SMALL_SCALE_QUARTERLY_VAT_FREE_LIMIT,
+  GENERAL_TAXPAYER_ROLLING_12M_LIMIT,
+  HR_BATCH_DEMO_ROSTER,
+  Q4_ECOM_DEMO_STORES,
+  getHrBatchDemoCsv,
+  parseBatchRosterText,
+  analyzeBatchBonusRoster,
+  exportBatchBonusCsv,
+  analyzeQ4EcomTaxReconciliation,
+  exportQ4EcomTaxCsv,
 } from '../src/index.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -553,4 +565,215 @@ test('19. GitHub Pages docs/index.html interactive sample preview modal, context
 
   // Zero fake urgency / fake countdown strings
   assert.ok(!/倒计时|仅剩\s*\d+\s*名额|限时\s*\d+\s*分钟/i.test(html), 'Forbidden fake urgency or countdown pattern found');
+});
+
+test('20. Batch HR Year-End Bonus 6-Cliff boundaries (36k/144k/300k/420k/660k/960k) & 10-person demo roster', () => {
+  const cliffPairs = [
+    { id: 1, cap: 36000, upper: 38566.67, salary: 180000 },
+    { id: 2, cap: 144000, upper: 160500.00, salary: 320000 },
+    { id: 3, cap: 300000, upper: 318333.33, salary: 480000 },
+    { id: 4, cap: 420000, upper: 447500.00, salary: 620000 },
+    { id: 5, cap: 660000, upper: 706538.46, salary: 860000 },
+    { id: 6, cap: 960000, upper: 1120000.00, salary: 1200000 },
+  ];
+
+  // Build batch roster testing exact boundary points for all 6 statutory cliffs
+  const boundaryRoster = [];
+  for (const c of cliffPairs) {
+    boundaryRoster.push({ name: `Safe-${c.id}`, department: 'HR', annualSalary: c.salary, annualBonus: c.cap, annualSocialFund: 30000, annualSpecialDeduction: 24000 });
+    boundaryRoster.push({ name: `TrapLow-${c.id}`, department: 'HR', annualSalary: c.salary, annualBonus: c.cap + 1, annualSocialFund: 30000, annualSpecialDeduction: 24000 });
+    boundaryRoster.push({ name: `TrapHigh-${c.id}`, department: 'HR', annualSalary: c.salary, annualBonus: c.upper, annualSocialFund: 30000, annualSpecialDeduction: 24000 });
+    boundaryRoster.push({ name: `Exit-${c.id}`, department: 'HR', annualSalary: c.salary, annualBonus: c.upper + 1, annualSocialFund: 30000, annualSpecialDeduction: 24000 });
+  }
+
+  const batch = analyzeBatchBonusRoster(boundaryRoster);
+  assert.equal(batch.summary.totalEmployees, 24);
+  assert.equal(batch.summary.cliffTrapCount, 12, 'Exactly 2 boundary points (cap+1 and upper) per cliff across 6 cliffs');
+
+  for (let i = 0; i < cliffPairs.length; i++) {
+    const base = i * 4;
+    const safeEmp = batch.employees[base];
+    const trapLowEmp = batch.employees[base + 1];
+    const trapHighEmp = batch.employees[base + 2];
+    const exitEmp = batch.employees[base + 3];
+
+    assert.equal(safeEmp.cliffId, null, `Cliff #${i + 1} safeCap must NOT be trapped`);
+    assert.equal(trapLowEmp.cliffId, i + 1, `Cliff #${i + 1} cap+1 must trigger cliff #${i + 1}`);
+    assert.equal(trapHighEmp.cliffId, i + 1, `Cliff #${i + 1} upper must trigger cliff #${i + 1}`);
+    assert.equal(exitEmp.cliffId, null, `Cliff #${i + 1} upper+1 must exit cliff`);
+    assert.ok(trapLowEmp.savedVsSeparate > 1500, `Cliff #${i + 1} optimal split must save substantial tax vs separate`);
+    assert.ok(
+      trapLowEmp.standalonePart <= cliffPairs[i].cap,
+      `Cliff #${i + 1} optimal standalone split (${trapLowEmp.standalonePart}) must exit blind zone (<= ${cliffPairs[i].cap})`
+    );
+    const splitAtCapTax =
+      calcComprehensiveTax(Math.max(0, cliffPairs[i].salary + 1 - 60000 - 30000 - 24000)).tax +
+      calcBonusSeparateTax(cliffPairs[i].cap).tax;
+    assert.ok(
+      trapLowEmp.optimalTax <= splitAtCapTax + 0.01,
+      `Cliff #${i + 1} global optimal tax (${trapLowEmp.optimalTax}) must beat or equal cap-split tax (${splitAtCapTax})`
+    );
+  }
+
+  // 10-person demo roster verification (must contain exactly 3 cliff-trapped employees)
+  assert.equal(HR_BATCH_DEMO_ROSTER.length, 10);
+  const demoBatch = analyzeBatchBonusRoster(getHrBatchDemoCsv());
+  assert.equal(demoBatch.summary.totalEmployees, 10);
+  assert.equal(demoBatch.summary.cliffTrapCount, 3, 'Demo roster must have exactly 3 cliff-trapped employees');
+  const trappedIds = demoBatch.employees.filter((e) => e.cliffId !== null).map((e) => e.cliffId);
+  assert.deepEqual(trappedIds, [1, 2, 3]);
+  assert.ok(demoBatch.summary.totalSavedVsSeparate > 25000, '10-person demo roster should save > ¥25,000 in tax');
+});
+
+test('21. Batch HR CSV/TSV parser (Excel paste, 万 units) & UTF-8 BOM formula-safe CSV export', () => {
+  const pasted = [
+    '姓名\t部门\t税前年薪\t年终奖\t全年五险一金\t专项附加扣除',
+    '张三\t研发\t18万\t3.7万\t28000\t24000',
+    '=恶意公式\t财务\t120000\t36000\t20000\t12000',
+    '李四,200000,145000',
+    '无效行',
+  ].join('\n');
+
+  const parsed = parseBatchRosterText(pasted);
+  assert.equal(parsed.rows.length, 3);
+  assert.equal(parsed.skippedLines.length, 1);
+  assert.equal(parsed.rows[0].annualSalary, 180000);
+  assert.equal(parsed.rows[0].annualBonus, 37000);
+  assert.equal(parsed.rows[2].department, '—');
+  assert.equal(parsed.rows[2].annualBonus, 145000);
+
+  const batch = analyzeBatchBonusRoster(pasted);
+  assert.equal(batch.summary.cliffTrapCount, 2); // 37k (#1) and 145k (#2)
+  assert.equal(batch.employees[0].savedVsSeparate, 2310);
+
+  const csv = exportBatchBonusCsv(batch);
+  assert.ok(csv.startsWith('\uFEFF'), 'CSV must start with UTF-8 BOM for zero-garble Excel/WPS opening');
+  assert.ok(csv.includes("'=恶意公式"), 'CSV exporter must neutralize leading = formula injection');
+  assert.ok(csv.includes('2310.00'), 'CSV must include exact tax savings');
+});
+
+test('22. Offline Q4 E-Commerce Platform Tax Reconciliation Checker & statutory thresholds (30w/500w)', () => {
+  const demo = analyzeQ4EcomTaxReconciliation({
+    stores: Q4_ECOM_DEMO_STORES,
+    taxpayerType: 'small_scale',
+    prior3QuartersRevenue: 920000,
+    vatRatePct: 1,
+  });
+  assert.equal(demo.summary.storeCount, 4);
+  assert.equal(demo.summary.totalGross, 573000);
+  assert.equal(demo.summary.totalRefund, 148000);
+  assert.equal(demo.summary.totalPlatformNet, 425000);
+  assert.equal(demo.summary.totalInvoiced, 187000);
+  assert.equal(demo.summary.totalUninvoiced, 238000);
+  assert.equal(demo.summary.totalDeclared, 368500);
+  assert.equal(demo.summary.totalDeclaredDiscrepancy, 56500);
+  assert.equal(demo.summary.exceedsSmallScale30w, true);
+  assert.equal(demo.summary.highRiskStoreCount, 2); // Douyin & Xiaohongshu under-declared > 5%
+  assert.equal(demo.summary.overallRisk, 'high');
+
+  // Under 30w small-scale VAT-free line check
+  const under30w = analyzeQ4EcomTaxReconciliation({
+    stores: [{ platform: '拼多多', storeName: '小店', grossSales: 280000, refundAmount: 30000, invoicedAmount: 250000, declaredAmount: 250000 }],
+    taxpayerType: 'small_scale',
+    prior3QuartersRevenue: 500000,
+  });
+  assert.equal(under30w.summary.exceedsSmallScale30w, false);
+  assert.equal(under30w.summary.estimatedQ4Vat, 0);
+  assert.equal(under30w.summary.overallRisk, 'low');
+
+  // Rolling 12m > 500w mandatory general taxpayer check
+  const over500w = analyzeQ4EcomTaxReconciliation({
+    stores: [{ platform: '天猫', storeName: '大店', grossSales: 1600000, refundAmount: 100000, invoicedAmount: 1500000, declaredAmount: 1500000 }],
+    taxpayerType: 'small_scale',
+    prior3QuartersRevenue: 4000000,
+  });
+  assert.equal(over500w.summary.exceedsGeneral500w, true);
+  assert.ok(over500w.summary.rolling12mExclTax > GENERAL_TAXPAYER_ROLLING_12M_LIMIT);
+  assert.equal(SMALL_SCALE_QUARTERLY_VAT_FREE_LIMIT, 300000);
+
+  // CSV export BOM & formula neutralization
+  const csv = exportQ4EcomTaxCsv(
+    analyzeQ4EcomTaxReconciliation({
+      stores: [{ platform: '+cmd', storeName: '旗舰店', grossSales: 100000, refundAmount: 10000, invoicedAmount: 40000, declaredAmount: 90000 }],
+    })
+  );
+  assert.ok(csv.startsWith('\uFEFF'));
+  assert.ok(csv.includes("'+cmd"));
+});
+
+test('23. docs/engines.mjs 1:1 source-sync & runtime parity for batch-yearend-engine.mjs', async () => {
+  const srcMod = await import('../src/index.mjs');
+  const docsMod = await import('../docs/engines.mjs');
+
+  const batchSrcRaw = fs.readFileSync(path.join(REPO_ROOT, 'src', 'batch-yearend-engine.mjs'), 'utf8').replace(/\r\n/g, '\n');
+  const batchSrc = batchSrcRaw.replace(/import \{\n[\s\S]*?\} from '\.\/bonus-engine\.mjs';\n\n/, '');
+  const docsRaw = fs.readFileSync(path.join(REPO_ROOT, 'docs', 'engines.mjs'), 'utf8').replace(/\r\n/g, '\n');
+
+  assert.ok(docsRaw.includes(batchSrc.trim()), 'docs/engines.mjs must stay 1:1 synced with src/batch-yearend-engine.mjs');
+  assert.deepEqual(
+    docsMod.analyzeBatchBonusRoster(docsMod.getHrBatchDemoCsv()),
+    srcMod.analyzeBatchBonusRoster(srcMod.getHrBatchDemoCsv())
+  );
+  assert.deepEqual(
+    docsMod.analyzeQ4EcomTaxReconciliation({ stores: docsMod.Q4_ECOM_DEMO_STORES }),
+    srcMod.analyzeQ4EcomTaxReconciliation({ stores: srcMod.Q4_ECOM_DEMO_STORES })
+  );
+});
+
+test('24. Tab 4 DOM sanity, contextual LIVE checkout cards & zero internal workspace string leaks', () => {
+  const html = fs.readFileSync(path.join(REPO_ROOT, 'docs', 'index.html'), 'utf8');
+
+  // Tab 4 controls, privacy badge & Q4 e-commerce checker DOM sanity
+  assert.ok(html.includes('id="tab-batch"'), 'Missing 4th tab button');
+  assert.ok(html.includes('id="panel-batch"'), 'Missing 4th tab panel');
+  assert.ok(html.includes('纯本地计算·工资表绝不上传'), 'Missing browser-local privacy badge');
+  assert.ok(html.includes('加载10人演示名单（含3名踩中盲区员工）'), 'Missing 10-person demo roster button');
+  assert.ok(html.includes('id="hr-roster-input"') && html.includes('id="hr-export-csv"'));
+  assert.ok(html.includes('id="q4-store-tbody"') && html.includes('id="q4-export-csv"'));
+  assert.ok(html.includes('id="hr-bridge-headline"') && html.includes('id="q4-bridge-headline"'));
+  assert.ok(html.includes('《互联网平台企业涉税信息报送规定》'));
+
+  // All 4 required LIVE 面包多 checkout URLs must appear inside panel-batch
+  const panelStart = html.indexOf('id="panel-batch"');
+  const panelEnd = html.indexOf('<!-- ==================== TASTEFUL PRO CTA', panelStart);
+  assert.ok(panelStart > 0 && panelEnd > panelStart, 'panel-batch section bounds must exist');
+  const panelSlice = html.slice(panelStart, panelEnd);
+  for (const url of [
+    'https://mbd.pub/o/bread/YZaZmZ1sbA==',
+    'https://mbd.pub/o/bread/YZaZmZ1sag==',
+    'https://mbd.pub/o/bread/YZaZmZ1tZg==',
+    'https://mbd.pub/o/bread/YZaZmZ1rZg==',
+  ]) {
+    assert.ok(panelSlice.includes(url), `Missing LIVE checkout URL inside panel-batch: ${url}`);
+  }
+
+  // Zero internal workspace keywords anywhere in public repo
+  const forbiddenInternal = [
+    new RegExp('搞钱' + '计划'),
+    new RegExp('sprint' + '24h', 'i'),
+    new RegExp('red-' + 'verifier', 'i'),
+    new RegExp('cn-yearend-' + 'tax-dev', 'i'),
+    new RegExp('RED_BLUE_' + 'COUNCIL'),
+    new RegExp('SHARED_' + 'BRAIN'),
+    new RegExp('Pack\\s*' + '87', 'i'),
+  ];
+
+  function scanClean(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === '.git' || entry.name === 'node_modules') continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        scanClean(full);
+      } else {
+        const text = fs.readFileSync(full, 'utf8');
+        for (const rx of forbiddenInternal) {
+          assert.ok(
+            !rx.test(text),
+            `Forbidden internal workspace string ${rx} leaked in ${path.relative(REPO_ROOT, full)}`
+          );
+        }
+      }
+    }
+  }
+  scanClean(REPO_ROOT);
 });

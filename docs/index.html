@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 中国个税年终奖盲区 · 电商保本 ROAS · Offer 总包精算台 | cn2027 开源工具</title>
-  <meta name="description" content="零登录、100% 本地离线计算的 2027 中国职场与电商三合一精算台：年终奖 6 档计税盲区与最优拆分、7 大电商平台真实保本 ROAS 与退货率悬崖、9 城春招/跳槽 Offer 税后总包与谈薪底牌倒推（MIT 开源）。" />
+  <title>2027 中国个税年终奖盲区 · HR批量避坑 &amp; Q4电商涉税 · 保本ROAS · Offer总包精算台 | cn2027 开源工具</title>
+  <meta name="description" content="零登录、100% 本地离线计算的 2027 中国职场与电商四合一精算台：年终奖 6 档计税盲区与最优拆分、HR 批量工资表 6 档避坑、Q4 电商平台报送流水 vs 开票涉税自查、7 大电商平台真实保本 ROAS 与 9 城 Offer 税后总包（MIT 开源）。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f52ba'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3E27%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -313,7 +313,7 @@
 
     .tablist {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       padding: 5px;
       border-radius: var(--radius-md);
@@ -1481,6 +1481,176 @@
       line-height: 1.45;
     }
 
+    /* Tab 4: Batch HR & Q4 E-Commerce Tax Styles */
+    .privacy-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      padding: 11px 15px;
+      border-radius: var(--radius-md);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      margin-bottom: 14px;
+    }
+
+    .privacy-badge-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--green);
+    }
+
+    .privacy-sub {
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .batch-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .batch-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .roster-textarea {
+      width: 100%;
+      min-height: 168px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .roster-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--surface);
+    }
+
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      font-weight: 550;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-inline input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    tbody tr.row-danger {
+      background: var(--red-bg);
+    }
+
+    .q4-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tbl-input {
+      width: 100%;
+      min-width: 84px;
+      height: 32px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+
+    .tbl-input.num-in {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      min-width: 92px;
+    }
+
+    .tbl-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .btn-icon-del {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-3);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .btn-icon-del:hover {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .section-divider {
+      margin: 22px 0;
+      border: none;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .diag-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .diag-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .diag-item.high {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .diag-item.medium {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
     /* Footer */
     .footer {
       margin-top: 22px;
@@ -1504,6 +1674,9 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 1040px) {
+      .tablist {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .grid-2, .grid-2-wide, .grid-2-even {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -1516,7 +1689,7 @@
     }
 
     @media (max-width: 780px) {
-      .grid-offers {
+      .grid-offers, .q4-settings-grid {
         grid-template-columns: minmax(0, 1fr);
       }
       .kpi-grid-3, .nego-grid {
@@ -1583,9 +1756,15 @@
       .price-stack {
         text-align: left;
       }
-      input[type="number"], input[type="text"], select {
+      input[type="number"], input[type="text"], select, .roster-textarea {
         font-size: 16px;
+      }
+      input[type="number"], input[type="text"], select {
         height: 40px;
+      }
+      .tbl-input {
+        font-size: 16px;
+        height: 36px;
       }
     }
   </style>
@@ -1617,7 +1796,7 @@
     <section class="hero">
       <div class="hero-top">
         <div>
-          <h1>2027 中国个税 · 电商保本 ROAS · Offer 税后总包三合一精算台</h1>
+          <h1>2027 中国个税 · 电商保本 ROAS · Offer 总包 · HR 批量避坑四合一精算台</h1>
           <p class="hero-desc">
             与开源 CLI <code>cn-2027-finance-career-toolkit</code> 底层算法 1:1 同源。纯浏览器原生 ES Module 计算，零登录、零上传、零外部依赖。
           </p>
@@ -1636,6 +1815,10 @@
         <button class="tab-btn" role="tab" id="tab-offer" aria-selected="false" aria-controls="panel-offer" data-tab="offer" type="button">
           <span class="tab-title"><span class="tab-num">3</span>春招/跳槽 Offer 税后总包对比</span>
           <span class="tab-sub">9 城社保封顶 · 双边公积金 · 谈薪月薪反推</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-batch" aria-selected="false" aria-controls="panel-batch" data-tab="batch" type="button">
+          <span class="tab-title"><span class="tab-num">4</span>HR 批量年终奖避坑 &amp; Q4电商涉税自查</span>
+          <span class="tab-sub">纯本地批量查6档盲区 · 多店流水vs开票对账</span>
         </button>
       </div>
     </section>
@@ -2349,6 +2532,259 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 4: HR BATCH BONUS & Q4 E-COMMERCE TAX ==================== -->
+    <section id="panel-batch" class="tabpanel" role="tabpanel" aria-labelledby="tab-batch">
+      <div class="privacy-strip" role="status">
+        <div>
+          <div class="privacy-badge-main">
+            <span class="dot-green"></span>
+            <span>纯本地计算·工资表绝不上传</span>
+          </div>
+          <div class="privacy-sub">所有花名册与店铺流水仅在当前浏览器内存中完成计算，零网络传输、可断网使用，刷新页面即清空。</div>
+        </div>
+        <div class="batch-btn-group">
+          <a class="btn-ghost" href="#sec-hr-batch">① HR 批量年终奖 6 档避坑</a>
+          <a class="btn-ghost" href="#sec-q4-ecom">② Q4 电商涉税对账自查</a>
+        </div>
+      </div>
+
+      <!-- PART A: HR BATCH BONUS 6-CLIFF OPTIMIZER -->
+      <div id="sec-hr-batch" class="stack">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">① HR / 财务批量年终奖 6 档避坑优化器（支持 Excel / WPS 直接复制粘贴）</h2>
+              <div class="card-meta">一次扫描全员花名册，自动揪出踩中 3.6万 / 14.4万 / 30万 / 42万 / 66万 / 96万 跳档盲区员工，并给出精确到元的「单独+并入」拆分额</div>
+            </div>
+            <span class="badge badge-green">纯本地计算·工资表绝不上传</span>
+          </div>
+
+          <div class="batch-toolbar">
+            <div class="batch-btn-group">
+              <button id="hr-load-demo" type="button" class="btn-primary">加载10人演示名单（含3名踩中盲区员工）</button>
+              <button id="hr-export-csv" type="button" class="btn-ghost">导出优化方案 CSV（Excel 零乱码）</button>
+              <button id="hr-copy-btn" type="button" class="btn-ghost">复制全员 HR 拆分汇报摘要</button>
+              <button id="hr-clear-btn" type="button" class="btn-ghost">清空名单</button>
+            </div>
+            <label class="check-inline">
+              <input id="hr-only-traps" type="checkbox" />
+              <span>仅看踩中盲区或可省税员工</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="hr-roster-input">
+              直接从 Excel / WPS 粘贴多行数据（支持制表符 TSV、中英文逗号 CSV，及“18万 / 3.75万”简写）
+              <span class="field-hint">格式：姓名, 部门, 税前年薪, 年终奖, 全年五险一金, 专项附加扣除</span>
+            </label>
+            <textarea id="hr-roster-input" class="roster-textarea" spellcheck="false" placeholder="姓名,部门,税前年薪,年终奖,全年五险一金,专项附加扣除&#10;林晓峰,研发部,240000,37500,36000,24000"></textarea>
+          </div>
+          <div id="hr-parse-note" class="card-meta" style="margin-top: 6px;"></div>
+        </div>
+
+        <div id="hr-batch-alert" class="callout danger"></div>
+
+        <div class="kpi-grid">
+          <div id="hr-kpi-trap-card" class="kpi highlight-red">
+            <div class="kpi-label">已扫描员工 / 踩中 6 档盲区</div>
+            <div id="hr-kpi-traps" class="kpi-val num">—</div>
+            <div id="hr-kpi-traps-sub" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi highlight-green">
+            <div class="kpi-label">全员立省个税（较全单独）</div>
+            <div id="hr-kpi-save" class="kpi-val num text-green">—</div>
+            <div id="hr-kpi-save-sub" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi highlight-accent">
+            <div class="kpi-label">全员优化后总个税</div>
+            <div id="hr-kpi-tax" class="kpi-val num">—</div>
+            <div id="hr-kpi-tax-sub" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">涉及年终奖发放总额</div>
+            <div id="hr-kpi-bonus" class="kpi-val num">—</div>
+            <div id="hr-kpi-bonus-sub" class="kpi-sub">—</div>
+          </div>
+        </div>
+
+        <div class="inline-pro-hint" role="region" aria-label="批量算完接入 2027 全自动工资表与财务表格">
+          <div class="bridge-top">
+            <div class="inline-pro-hint-text">
+              <div id="hr-bridge-headline" class="bridge-headline">全员年终奖避坑方案已生成 · 需要直接落入 2027 全自动 Excel/WPS 工资表与流水损益看板？</div>
+              <div class="bridge-sub">批量避坑计算器永久 MIT 免费；如需 <strong>3 套原生 .xlsx（12 张联动表 · 4,356 条零宏公式，含 7 级累计预扣法工资表 + A4 可裁切工资条）</strong> 或 <strong>《清序 2027》个人财务看板</strong>，一次买断微信/支付宝秒发：</div>
+            </div>
+            <div class="inline-pro-hint-links">
+              <button type="button" class="inline-pro-link preview-btn" data-open-preview="finance-xlsx">🔍 预览财务 3合1 Excel 公式</button>
+              <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1sbA==" target="_blank" rel="noopener noreferrer">财务 Excel/WPS 3合1 ¥29.9 →</a>
+              <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1rZg==" target="_blank" rel="noopener noreferrer">《清序 2027》¥29.9 →</a>
+              <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
+            </div>
+          </div>
+          <details class="bridge-details">
+            <summary>展开查看财务 3合1 + 清序 2027 交付明细（纯本地零上传）</summary>
+            <ul class="bridge-checklist">
+              <li><strong>02-2027 新个税工资表与五险一金系统.xlsx</strong>（1,075 条原生公式 · 累计预扣自动算税 + A4 工资条一键打印）</li>
+              <li><strong>01-流水账与月度利润现金流仪表板.xlsx</strong>（815 条公式 · 4 账户自动对账 + 12 个月损益表）</li>
+              <li><strong>03-2027 进销存与电商库存预警表.xlsx</strong>（2,466 条公式 · 5 渠道毛利核算 + 红绿灯补货预警）</li>
+              <li><strong>《清序 2027》超链接手账 + 离线财务看板</strong>（26 页 635 跳转 PDF + 55KB 离线记账看板 + 36 枚贴纸）</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">全员年终奖盲区排雷与最优拆分明细表</h2>
+            <span id="hr-table-meta" class="card-meta">—</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>姓名 / 部门</th>
+                  <th class="r">税前年薪</th>
+                  <th class="r">年终奖</th>
+                  <th>盲区判定</th>
+                  <th class="r">最优拆分（单 + 并）</th>
+                  <th class="r">原全单独个税</th>
+                  <th class="r">优化后个税</th>
+                  <th class="r">立省个税</th>
+                  <th>HR 执行建议</th>
+                </tr>
+              </thead>
+              <tbody id="hr-batch-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- PART B: OFFLINE Q4 E-COMMERCE PLATFORM TAX RECONCILIATION CHECKER -->
+      <div id="sec-q4-ecom" class="stack">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">② 离线 Q4 电商平台报送流水 vs 开票/净收涉税自查器</h2>
+              <div class="card-meta">对照《互联网平台企业涉税信息报送规定》：把同一主体下抖店、拼多多、天猫、小红书等多店 Q4 报送净收合并汇总，提前排查未开票漏报、差异预警与小规模 ¥30万/¥500万 临界红线</div>
+            </div>
+            <span class="badge badge-green">纯本地对账·店铺数据不上传</span>
+          </div>
+
+          <div class="batch-toolbar">
+            <div class="batch-btn-group">
+              <button id="q4-load-demo" type="button" class="btn-primary">加载 4 平台多店 Q4 演示账单</button>
+              <button id="q4-add-store" type="button" class="btn-ghost">+ 新增店铺行</button>
+              <button id="q4-export-csv" type="button" class="btn-ghost">导出 Q4 涉税自查 CSV</button>
+              <button id="q4-copy-btn" type="button" class="btn-ghost">复制多店对账自查摘要</button>
+            </div>
+          </div>
+
+          <div class="q4-settings-grid">
+            <div class="field">
+              <label for="q4-taxpayer-type">纳税人身份（同一统一社会信用代码）</label>
+              <select id="q4-taxpayer-type">
+                <option value="small_scale">小规模纳税人（季度不含税 ¥30万 免税线）</option>
+                <option value="general">一般纳税人（默认 13% 销项参考）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q4-prior-rev">前 3 季度（Q1–Q3）累计收入 <span class="field-hint">查 12 个月 ¥500万 红线</span></label>
+              <div class="input-wrap">
+                <span class="input-prefix">¥</span>
+                <input id="q4-prior-rev" class="has-prefix" type="number" min="0" step="10000" value="920000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="q4-vat-rate">增值税征收率 / 税率 <span class="field-hint">小规模默认 1%</span></label>
+              <div class="input-wrap">
+                <input id="q4-vat-rate" class="has-suffix" type="number" min="0" max="20" step="0.5" value="1" />
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>电商平台</th>
+                  <th>店铺名称</th>
+                  <th class="r">平台报送总收入</th>
+                  <th class="r">平台退款额</th>
+                  <th class="r">平台报送净收</th>
+                  <th class="r">已开票含税额</th>
+                  <th class="r">拟申报含税额</th>
+                  <th class="r">待补未开票</th>
+                  <th class="r">净收vs申报差额</th>
+                  <th>风险判定</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="q4-store-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="q4-alert" class="callout danger"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi highlight-accent">
+            <div class="kpi-label">多店合并平台报送净收</div>
+            <div id="q4-kpi-net" class="kpi-val num">—</div>
+            <div id="q4-kpi-net-sub" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">待补报「未开票收入」合计</div>
+            <div id="q4-kpi-uninvoiced" class="kpi-val num text-amber">—</div>
+            <div id="q4-kpi-uninvoiced-sub" class="kpi-sub">—</div>
+          </div>
+          <div id="q4-kpi-gap-card" class="kpi highlight-red">
+            <div class="kpi-label">平台净收 vs 拟申报总差额</div>
+            <div id="q4-kpi-gap" class="kpi-val num">—</div>
+            <div id="q4-kpi-gap-sub" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Q4 预计增值税 / 12月累计</div>
+            <div id="q4-kpi-vat" class="kpi-val num">—</div>
+            <div id="q4-kpi-vat-sub" class="kpi-sub">—</div>
+          </div>
+        </div>
+
+        <div class="inline-pro-hint" role="region" aria-label="对完 Q4 涉税账再核清全店真实利润与进销存">
+          <div class="bridge-top">
+            <div class="inline-pro-hint-text">
+              <div id="q4-bridge-headline" class="bridge-headline">Q4 平台报送净收与开票差额已核清 · 下一步把 7 平台退货悬崖利润与财务流水账一起管起来？</div>
+              <div class="bridge-sub">升级 <strong>电商全平台利润与保本 ROI 离线工作台</strong>（双维 7×7 热力矩阵 + 3 套零乱码 CSV 模板）+ <strong>财务 Excel/WPS 3合1</strong>（5 渠道进销存毛利 + 流水损益看板），全部纯本地离线运行零泄密：</div>
+            </div>
+            <div class="inline-pro-hint-links">
+              <button type="button" class="inline-pro-link preview-btn" data-open-preview="ecom-roi">🔍 预览电商工作台与 7×7 矩阵</button>
+              <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1sag==" target="_blank" rel="noopener noreferrer">电商保本 ROI 工作台 ¥39.9 →</a>
+              <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1sbA==" target="_blank" rel="noopener noreferrer">财务 Excel/WPS 3合1 ¥29.9 →</a>
+              <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
+            </div>
+          </div>
+          <details class="bridge-details">
+            <summary>展开查看电商财税离线全家桶完整文件（微信/支付宝付款即自动发货）</summary>
+            <ul class="bridge-checklist">
+              <li><strong>2027 电商全平台利润与保本 ROI 离线工作台</strong>（7 平台费率 + 双维 7×7 红绿灯热力矩阵 + 18 款实盘 SKU CSV）</li>
+              <li><strong>2027 中小企业财务 Excel/WPS 3合1</strong>（12 表 4,356 条原生公式：流水损益 + 个税工资表 + 电商进销存）</li>
+              <li><strong>OfflineSheetPro v1.0 离线表格工具箱</strong>（多店账单合并去重 + GBK 乱码修复 + 敏感流水脱敏，全家桶直含）</li>
+              <li><strong>《清序 2027》+《薪跃 2027》+ 述职 PPT 5套50页</strong>（6合1 全家桶 ¥69.9 一次打包带走，比单买立省 ¥109.5）</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">分店铺差异诊断与税务合规核对清单</h2>
+            <span class="card-meta">口径参考：国务院令第 810 号《互联网平台企业涉税信息报送规定》及现行增值税小规模/一般纳税人标准</span>
+          </div>
+          <div id="q4-diag-list" class="diag-list"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TASTEFUL PRO CTA ==================== -->
     <section class="cta-section" aria-label="完整离线版与模板套件">
       <div class="cta-head">
@@ -2356,7 +2792,7 @@
           <div class="cta-eyebrow">OPEN SOURCE FREE CORE · OPTIONAL OFFLINE PRO SUITE</div>
           <h2>需要团队直接上手的完整离线工作台、可打印手账或原生 Excel/WPS 模板？</h2>
           <p>
-            本页面与 GitHub 仓库的 3 大精算引擎<strong>永久 MIT 开源免费、零登录、无功能阉割</strong>。若你希望省去二次表格搭建时间，获取开箱即用的离线桌面工作台、GoodNotes 超链接手账、多 SKU 7×7 热力排雷矩阵、A4 ATS 简历与零宏 Excel 财务模板，可通过面包多微信/支付宝自动发货一次买断：
+            本页面与 GitHub 仓库的 4 大精算引擎<strong>永久 MIT 开源免费、零登录、无功能阉割</strong>。若你希望省去二次表格搭建时间，获取开箱即用的离线桌面工作台、GoodNotes 超链接手账、多 SKU 7×7 热力排雷矩阵、A4 ATS 简历与零宏 Excel 财务模板，可通过面包多微信/支付宝自动发货一次买断：
           </p>
         </div>
       </div>
@@ -2525,6 +2961,12 @@
       buildReturnCliffCurve,
       CITY_PRESETS,
       compareOffers,
+      Q4_ECOM_DEMO_STORES,
+      getHrBatchDemoCsv,
+      analyzeBatchBonusRoster,
+      exportBatchBonusCsv,
+      analyzeQ4EcomTaxReconciliation,
+      exportQ4EcomTaxCsv,
     } from './engines.mjs';
 
     // ==================== FORMATTERS & HELPERS ====================
@@ -2587,6 +3029,7 @@
       bonus: $('panel-bonus'),
       roas: $('panel-roas'),
       offer: $('panel-offer'),
+      batch: $('panel-batch'),
     };
 
     function activateTab(tabId, updateHash = false) {
@@ -3879,12 +4322,368 @@
       }
     });
 
+    // ==================== TAB 4: HR BATCH BONUS & Q4 E-COMMERCE TAX ====================
+    let lastHrBatch = null;
+    let lastQ4Recon = null;
+    let q4StoresState = Q4_ECOM_DEMO_STORES.map((s) => ({ ...s }));
+
+    function triggerCsvDownload(csvText, filename) {
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function updateHrBatch() {
+      const rawText = $('hr-roster-input').value;
+      const onlyTraps = $('hr-only-traps').checked;
+      const res = analyzeBatchBonusRoster(rawText);
+      lastHrBatch = res;
+      const s = res.summary;
+
+      $('hr-parse-note').textContent =
+        res.skippedLines.length > 0
+          ? `已成功解析 ${s.totalEmployees} 名员工，跳过 ${res.skippedLines.length} 行格式不完整数据（纯本地浏览器内存计算，未发送任何网络请求）。`
+          : `已成功解析 ${s.totalEmployees} 名员工（纯本地浏览器内存计算，未发送任何网络请求）。`;
+
+      const alertEl = $('hr-batch-alert');
+      if (s.totalEmployees === 0) {
+        alertEl.className = 'callout';
+        alertEl.innerHTML = `
+          <div class="callout-title">等待输入员工花名册</div>
+          <div class="callout-body">点击上方「加载10人演示名单（含3名踩中盲区员工）」，或直接从 Excel/WPS 复制粘贴「姓名, 部门, 税前年薪, 年终奖, 五险一金, 专项扣除」即可秒出全员 6 档盲区体检与拆分建议。</div>
+        `;
+      } else if (s.cliffTrapCount > 0) {
+        const hitTiers = s.cliffBreakdown
+          .filter((c) => c.count > 0)
+          .map((c) => `第${c.id}档(${c.count}人)`)
+          .join('、');
+        alertEl.className = 'callout danger';
+        alertEl.innerHTML = `
+          <div class="callout-title">⚠️ 警报：本批次共揪出 ${s.cliffTrapCount} 名员工踩中法定年终奖跳档盲区（${esc(hitTiers)}）</div>
+          <div class="callout-body">
+            若全员直接按「全部单独计税」发放，仅盲区与低基数税损就将白白多缴 <strong>${fmtYuan(s.totalSavedVsSeparate, 2)}</strong>！按下方最优拆分方案调整（${s.splitRecommendedCount} 人拆分 + ${s.mergedRecommendedCount} 人并入），零违规成本立省 <strong>${fmtYuan(s.totalSavedVsSeparate, 2)}</strong>（较最差口径省 ${fmtYuan(s.totalSavedVsWorst, 2)}）。
+          </div>
+        `;
+      } else {
+        alertEl.className = 'callout success';
+        alertEl.innerHTML = `
+          <div class="callout-title">✓ 当前 ${s.totalEmployees} 名员工均未踩中 6 档跳档盲区</div>
+          <div class="callout-body">
+            其中 ${s.splitRecommendedCount + s.mergedRecommendedCount} 名员工可通过「并入或最优拆分」进一步合法省税 <strong>${fmtYuan(s.totalSavedVsSeparate, 2)}</strong>，全员优化后总个税 ${fmtYuan(s.totalTaxOptimal, 2)}。
+          </div>
+        `;
+      }
+
+      const trapCard = $('hr-kpi-trap-card');
+      trapCard.className = `kpi ${s.cliffTrapCount > 0 ? 'highlight-red' : 'highlight-green'}`;
+      $('hr-kpi-traps').textContent = `${s.totalEmployees} 人 / ${s.cliffTrapCount} 人踩坑`;
+      $('hr-kpi-traps').className = `kpi-val num ${s.cliffTrapCount > 0 ? 'text-red' : 'text-green'}`;
+      $('hr-kpi-traps-sub').textContent = `建议拆分 ${s.splitRecommendedCount} 人 · 建议并入 ${s.mergedRecommendedCount} 人`;
+
+      $('hr-kpi-save').textContent = fmtYuan(s.totalSavedVsSeparate, 2);
+      $('hr-kpi-save-sub').textContent = `较全员最差方案可省 ${fmtYuan(s.totalSavedVsWorst, 2)}`;
+      $('hr-kpi-tax').textContent = fmtYuan(s.totalTaxOptimal, 2);
+      $('hr-kpi-tax-sub').textContent = `原全部单独个税 ${fmtYuan(s.totalTaxIfAllSeparate, 2)}`;
+      $('hr-kpi-bonus').textContent = fmtYuan(s.totalBonusGross, 0);
+      $('hr-kpi-bonus-sub').textContent = `人均年终奖 ${s.totalEmployees > 0 ? fmtYuan(s.totalBonusGross / s.totalEmployees, 0) : '¥0'}`;
+
+      const hrBridge = $('hr-bridge-headline');
+      if (hrBridge) {
+        hrBridge.textContent =
+          s.totalSavedVsSeparate > 0.01
+            ? `本批次 ${s.totalEmployees} 人名单已发现 ${s.cliffTrapCount} 人踩坑、立省个税 ${fmtYuan(s.totalSavedVsSeparate, 2)} · 一键接入 2027 全自动 Excel/WPS 工资表（1,075 条公式）？`
+            : `全员年终奖避坑方案已生成 · 需要直接落入 2027 全自动 Excel/WPS 工资表与流水损益看板？`;
+      }
+
+      const displayRows = onlyTraps
+        ? res.employees.filter((e) => e.cliffId !== null || e.savedVsSeparate > 0.01)
+        : res.employees;
+      $('hr-table-meta').textContent = onlyTraps
+        ? `当前仅显示 ${displayRows.length} / ${s.totalEmployees} 名踩中盲区或可省税员工`
+        : `共 ${s.totalEmployees} 名员工（红底为踩中 6 档盲区员工，绿字为最优拆分立省额）`;
+
+      if (displayRows.length === 0) {
+        $('hr-batch-tbody').innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--ink-3);padding:18px;">暂无匹配员工记录，请粘贴花名册或点击「加载10人演示名单」。</td></tr>`;
+        return;
+      }
+
+      $('hr-batch-tbody').innerHTML = displayRows
+        .map((emp) => {
+          const isTrap = emp.cliffId !== null;
+          const rowCls = isTrap ? 'row-danger' : emp.savedVsSeparate > 0.01 ? 'row-win' : '';
+          const cliffBadge = isTrap
+            ? `<span class="badge badge-red">⚠️ ${esc(emp.cliffLabel)}</span>`
+            : `<span class="badge badge-green">安全</span>`;
+          const splitText =
+            emp.recommendedPlan === 'split'
+              ? `${fmtYuan(emp.standalonePart)}单 + ${fmtYuan(emp.mergedPart)}并`
+              : emp.recommendedPlan === 'merged'
+                ? `全部并入 (${fmtYuan(emp.mergedPart)})`
+                : `全部单独 (${fmtYuan(emp.standalonePart)})`;
+          return `
+            <tr class="${rowCls}">
+              <td class="num">${emp.index}</td>
+              <td><strong>${esc(emp.name)}</strong> <span class="card-meta">${esc(emp.department)}</span></td>
+              <td class="r num">${fmtYuan(emp.annualSalary)}</td>
+              <td class="r num" style="font-weight:700;">${fmtYuan(emp.annualBonus)}</td>
+              <td>${cliffBadge}</td>
+              <td class="r num">${esc(splitText)}</td>
+              <td class="r num">${fmtYuan(emp.planSeparateTax, 2)}</td>
+              <td class="r num" style="font-weight:700;">${fmtYuan(emp.optimalTax, 2)}</td>
+              <td class="r num ${emp.savedVsSeparate > 0.01 ? 'text-green' : ''}" style="font-weight:700;">${emp.savedVsSeparate > 0.01 ? '+' + fmtYuan(emp.savedVsSeparate, 2) : '¥0.00'}</td>
+              <td style="white-space:normal;min-width:210px;">${esc(emp.actionAdvice)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    $('hr-roster-input').addEventListener('input', updateHrBatch);
+    $('hr-only-traps').addEventListener('change', updateHrBatch);
+
+    $('hr-load-demo').addEventListener('click', () => {
+      $('hr-roster-input').value = getHrBatchDemoCsv();
+      $('hr-only-traps').checked = false;
+      updateHrBatch();
+    });
+
+    $('hr-clear-btn').addEventListener('click', () => {
+      $('hr-roster-input').value = '';
+      updateHrBatch();
+    });
+
+    $('hr-export-csv').addEventListener('click', () => {
+      if (!lastHrBatch || lastHrBatch.employees.length === 0) return;
+      const csv = exportBatchBonusCsv(lastHrBatch);
+      triggerCsvDownload(csv, 'cn2027-HR批量年终奖6档避坑优化方案.csv');
+    });
+
+    $('hr-copy-btn').addEventListener('click', async () => {
+      if (!lastHrBatch || lastHrBatch.employees.length === 0) return;
+      const s = lastHrBatch.summary;
+      const trapLines = lastHrBatch.employees
+        .filter((e) => e.cliffId !== null || e.savedVsSeparate > 0.01)
+        .map(
+          (e) =>
+            `• ${e.name}(${e.department})：年终奖 ${fmtYuan(e.annualBonus)} [${e.cliffLabel}] → ${e.actionAdvice}，立省 ${fmtYuan(e.savedVsSeparate, 2)}`
+        );
+      const summary = [
+        `【HR 批量年终奖 6 档避坑优化汇报】`,
+        `扫描人数：${s.totalEmployees} 人 | 踩中法定盲区：${s.cliffTrapCount} 人 | 较全员单独计税立省个税：${fmtYuan(s.totalSavedVsSeparate, 2)}`,
+        ...(trapLines.length > 0 ? ['重点调整清单：', ...trapLines] : ['全员均在安全区间，按全部单独计税即可。']),
+      ].join('\n');
+      await copyTextSafe(summary);
+      const btn = $('hr-copy-btn');
+      btn.textContent = '✓ 已复制汇报摘要';
+      setTimeout(() => { btn.textContent = '复制全员 HR 拆分汇报摘要'; }, 1800);
+    });
+
+    // ---- PART B: Q4 E-COMMERCE TAX RECONCILIATION ----
+    function renderQ4StoreRows() {
+      const tbody = $('q4-store-tbody');
+      tbody.innerHTML = q4StoresState
+        .map((s, idx) => {
+          return `
+            <tr data-store-idx="${idx}">
+              <td><input type="text" class="tbl-input" data-q4-field="platform" value="${esc(s.platform)}" aria-label="电商平台" /></td>
+              <td><input type="text" class="tbl-input" data-q4-field="storeName" value="${esc(s.storeName)}" aria-label="店铺名称" /></td>
+              <td class="r"><input type="number" class="tbl-input num-in" min="0" step="1000" data-q4-field="grossSales" value="${s.grossSales}" aria-label="平台报送总收入" /></td>
+              <td class="r"><input type="number" class="tbl-input num-in" min="0" step="500" data-q4-field="refundAmount" value="${s.refundAmount}" aria-label="平台退款额" /></td>
+              <td class="r num" data-q4-out="platformNet" style="font-weight:700;">—</td>
+              <td class="r"><input type="number" class="tbl-input num-in" min="0" step="1000" data-q4-field="invoicedAmount" value="${s.invoicedAmount}" aria-label="已开票含税额" /></td>
+              <td class="r"><input type="number" class="tbl-input num-in" min="0" step="1000" data-q4-field="declaredAmount" value="${s.declaredAmount}" aria-label="拟申报含税额" /></td>
+              <td class="r num text-amber" data-q4-out="uninvoiced">—</td>
+              <td class="r num" data-q4-out="gap" style="font-weight:700;">—</td>
+              <td data-q4-out="risk">—</td>
+              <td><button type="button" class="btn-icon-del" data-q4-del="${idx}" title="删除本行" aria-label="删除该店铺行">×</button></td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function updateQ4Recon() {
+      const taxpayerType = $('q4-taxpayer-type').value;
+      const prior3QuartersRevenue = Math.max(0, Number($('q4-prior-rev').value) || 0);
+      const vatRatePct = Math.max(0, Number($('q4-vat-rate').value) || 0);
+
+      const res = analyzeQ4EcomTaxReconciliation({
+        stores: q4StoresState,
+        taxpayerType,
+        prior3QuartersRevenue,
+        vatRatePct,
+      });
+      lastQ4Recon = res;
+      const sum = res.summary;
+
+      // Update computed cells in-place without losing input focus
+      const trs = $('q4-store-tbody').querySelectorAll('tr[data-store-idx]');
+      res.stores.forEach((st, idx) => {
+        const tr = trs[idx];
+        if (!tr) return;
+        tr.className = st.riskLevel === 'high' ? 'row-danger' : st.riskLevel === 'low' ? 'row-win' : '';
+        tr.querySelector('[data-q4-out="platformNet"]').textContent = fmtYuan(st.platformNet);
+        tr.querySelector('[data-q4-out="uninvoiced"]').textContent = fmtYuan(st.uninvoicedRevenue);
+        const gapEl = tr.querySelector('[data-q4-out="gap"]');
+        gapEl.textContent = fmtSignedYuan(st.declaredDiscrepancy);
+        gapEl.className = `r num ${st.declaredDiscrepancy > 100 ? 'text-red' : st.declaredDiscrepancy < -100 ? 'text-amber' : 'text-green'}`;
+        const badgeCls =
+          st.riskLevel === 'high' ? 'badge-red' : st.riskLevel === 'medium' ? 'badge-amber' : 'badge-green';
+        tr.querySelector('[data-q4-out="risk"]').innerHTML = `<span class="badge ${badgeCls}">${esc(st.riskLabel)}</span>`;
+      });
+
+      // Alert banner
+      const alertEl = $('q4-alert');
+      const alertClass = sum.overallRisk === 'high' ? 'danger' : sum.overallRisk === 'medium' ? 'warn' : 'success';
+      alertEl.className = `callout ${alertClass}`;
+      const thresholdHtml = res.thresholdAlerts
+        .map((a) => `<div>• ${esc(a.message)}</div>`)
+        .join('');
+      const headlineMap = {
+        high: `⚠️ 高危预警：检测到 ${sum.highRiskStoreCount} 家店铺存在显著少报/超开差异，多店合并总差额 ${fmtSignedYuan(sum.totalDeclaredDiscrepancy)}（${sum.totalDiscrepancyPct.toFixed(1)}%）`,
+        medium: `⚡ 核对提示：多店合并存在 ${fmtYuan(sum.totalUninvoiced)} 未开票收入或小额差异，请在申报时补填「未开具发票销售额」栏位`,
+        low: `✓ 多店 Q4 平台报送净收与拟申报口径基本一致`,
+      };
+      alertEl.innerHTML = `
+        <div class="callout-title">${headlineMap[sum.overallRisk]}</div>
+        <div class="callout-body">${thresholdHtml}</div>
+      `;
+
+      // KPIs
+      $('q4-kpi-net').textContent = fmtYuan(sum.totalPlatformNet);
+      $('q4-kpi-net-sub').textContent = `总流水 ${fmtYuan(sum.totalGross)} - 退款 ${fmtYuan(sum.totalRefund)}（退款率 ${sum.overallRefundRatePct.toFixed(1)}%）`;
+
+      $('q4-kpi-uninvoiced').textContent = fmtYuan(sum.totalUninvoiced);
+      $('q4-kpi-uninvoiced-sub').textContent = `已开票 ${fmtYuan(sum.totalInvoiced)} · 占净收 ${sum.totalPlatformNet > 0 ? ((sum.totalUninvoiced / sum.totalPlatformNet) * 100).toFixed(1) : '0.0'}%`;
+
+      const gapCard = $('q4-kpi-gap-card');
+      gapCard.className = `kpi ${Math.abs(sum.totalDeclaredDiscrepancy) > 1000 ? 'highlight-red' : 'highlight-green'}`;
+      $('q4-kpi-gap').textContent = fmtSignedYuan(sum.totalDeclaredDiscrepancy);
+      $('q4-kpi-gap').className = `kpi-val num ${sum.totalDeclaredDiscrepancy > 100 ? 'text-red' : 'text-green'}`;
+      $('q4-kpi-gap-sub').textContent = `拟申报总额 ${fmtYuan(sum.totalDeclared)} · 差异率 ${sum.totalDiscrepancyPct.toFixed(1)}%`;
+
+      $('q4-kpi-vat').textContent = fmtYuan(sum.estimatedQ4Vat, 2);
+      $('q4-kpi-vat-sub').textContent = `12个月累计不含税 ${fmtYuan(sum.rolling12mExclTax)} / ¥500万红线`;
+
+      const q4Bridge = $('q4-bridge-headline');
+      if (q4Bridge) {
+        q4Bridge.textContent =
+          sum.totalUninvoiced > 0 || Math.abs(sum.totalDeclaredDiscrepancy) > 100
+            ? `已排查出待补未开票 ${fmtYuan(sum.totalUninvoiced)} · 净收差异 ${fmtSignedYuan(sum.totalDeclaredDiscrepancy)} · 需要 7 平台真实利润工作台 + 财务 3合1 Excel 长期管账？`
+            : `Q4 多店涉税口径已核清 · 配套 7 平台保本 ROI 热力矩阵 + 财务 Excel/WPS 3合1 守住全年净利润？`;
+      }
+
+      // Per-store diagnosis list
+      $('q4-diag-list').innerHTML = res.stores
+        .map((st) => {
+          const badgeCls =
+            st.riskLevel === 'high' ? 'badge-red' : st.riskLevel === 'medium' ? 'badge-amber' : 'badge-green';
+          return `
+            <div class="diag-item ${st.riskLevel}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+                <strong>${st.index}. [${esc(st.platform)}] ${esc(st.storeName)}</strong>
+                <span class="badge ${badgeCls}">${esc(st.riskLabel)}</span>
+              </div>
+              <div style="color:var(--ink-2);">
+                报送净收 <span class="num">${fmtYuan(st.platformNet)}</span> · 已开票 <span class="num">${fmtYuan(st.invoicedAmount)}</span> · 拟申报 <span class="num">${fmtYuan(st.declaredAmount)}</span> → ${esc(st.diagnosis)}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    $('q4-store-tbody').addEventListener('input', (e) => {
+      const inp = e.target.closest('[data-q4-field]');
+      if (!inp) return;
+      const tr = inp.closest('tr[data-store-idx]');
+      const idx = Number(tr.dataset.storeIdx);
+      const field = inp.dataset.q4Field;
+      if (!q4StoresState[idx]) return;
+      q4StoresState[idx][field] =
+        field === 'platform' || field === 'storeName' ? inp.value : Math.max(0, Number(inp.value) || 0);
+      updateQ4Recon();
+    });
+
+    $('q4-store-tbody').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-q4-del]');
+      if (!del) return;
+      const idx = Number(del.dataset.q4Del);
+      if (q4StoresState.length <= 1) return;
+      q4StoresState.splice(idx, 1);
+      renderQ4StoreRows();
+      updateQ4Recon();
+    });
+
+    $('q4-taxpayer-type').addEventListener('change', () => {
+      $('q4-vat-rate').value = $('q4-taxpayer-type').value === 'small_scale' ? '1' : '13';
+      updateQ4Recon();
+    });
+    $('q4-prior-rev').addEventListener('input', updateQ4Recon);
+    $('q4-vat-rate').addEventListener('input', updateQ4Recon);
+
+    $('q4-load-demo').addEventListener('click', () => {
+      q4StoresState = Q4_ECOM_DEMO_STORES.map((s) => ({ ...s }));
+      $('q4-taxpayer-type').value = 'small_scale';
+      $('q4-prior-rev').value = '920000';
+      $('q4-vat-rate').value = '1';
+      renderQ4StoreRows();
+      updateQ4Recon();
+    });
+
+    $('q4-add-store').addEventListener('click', () => {
+      q4StoresState.push({
+        platform: '京东/快手',
+        storeName: `新增店铺${q4StoresState.length + 1}`,
+        grossSales: 50000,
+        refundAmount: 5000,
+        invoicedAmount: 20000,
+        declaredAmount: 45000,
+        subsidyAdjustment: 0,
+      });
+      renderQ4StoreRows();
+      updateQ4Recon();
+    });
+
+    $('q4-export-csv').addEventListener('click', () => {
+      if (!lastQ4Recon || lastQ4Recon.stores.length === 0) return;
+      const csv = exportQ4EcomTaxCsv(lastQ4Recon);
+      triggerCsvDownload(csv, 'cn2027-Q4电商平台涉税信息报送对账自查表.csv');
+    });
+
+    $('q4-copy-btn').addEventListener('click', async () => {
+      if (!lastQ4Recon) return;
+      const sum = lastQ4Recon.summary;
+      const lines = [
+        `【Q4 电商平台涉税信息报送对账自查摘要】`,
+        `合并店铺：${sum.storeCount} 家 | 平台报送净收：${fmtYuan(sum.totalPlatformNet)} | 已开票：${fmtYuan(sum.totalInvoiced)} | 待补未开票：${fmtYuan(sum.totalUninvoiced)} | 拟申报：${fmtYuan(sum.totalDeclared)} | 净收vs申报差额：${fmtSignedYuan(sum.totalDeclaredDiscrepancy)}（${sum.totalDiscrepancyPct.toFixed(1)}%）`,
+        ...lastQ4Recon.thresholdAlerts.map((a) => `• ${a.message}`),
+        ...lastQ4Recon.stores.map(
+          (st) => `• [${st.platform}] ${st.storeName}（${st.riskLabel}）：净收 ${fmtYuan(st.platformNet)} / 拟申报 ${fmtYuan(st.declaredAmount)} / 待补未开票 ${fmtYuan(st.uninvoicedRevenue)}`
+        ),
+      ].join('\n');
+      await copyTextSafe(lines);
+      const btn = $('q4-copy-btn');
+      btn.textContent = '✓ 已复制对账摘要';
+      setTimeout(() => { btn.textContent = '复制多店对账自查摘要'; }, 1800);
+    });
+
     // ==================== INITIAL BOOT ====================
     updateBonus();
     loadRoasPreset('douyin');
     setOfferForm('oa', OFFER_PRESETS.sh_bigtech.a);
     setOfferForm('ob', OFFER_PRESETS.sh_bigtech.b);
     updateOffer();
+    $('hr-roster-input').value = getHrBatchDemoCsv();
+    updateHrBatch();
+    renderQ4StoreRows();
+    updateQ4Recon();
   </script>
 </body>
 </html>
