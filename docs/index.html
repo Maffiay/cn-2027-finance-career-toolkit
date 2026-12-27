@@ -924,6 +924,72 @@
       white-space: nowrap;
     }
 
+    /* Quiet Contextual Inline Pro Hint */
+    .inline-pro-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+      padding: 9px 13px;
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--accent-soft) 38%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+      font-size: 12.2px;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+
+    .inline-pro-hint-text {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .inline-pro-hint-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+
+    .inline-pro-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11.8px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+
+    .inline-pro-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .inline-pro-link.bundle {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+      color: var(--accent);
+    }
+
+    .inline-pro-link.bundle:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
     /* Editorial Pro CTA Section */
     .cta-section {
       margin-top: 28px;
@@ -1308,6 +1374,14 @@
             </div>
           </div>
 
+          <div class="inline-pro-hint" role="note" aria-label="年终奖与个人财务完整离线版推荐">
+            <span class="inline-pro-hint-text">💡 需要含 12 个月流水/资产负债/年终奖全自动公式的本地离线版？</span>
+            <span class="inline-pro-hint-links">
+              <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1rZg==" target="_blank" rel="noopener noreferrer">《清序 2027》¥29.9 →</a>
+              <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
+            </span>
+          </div>
+
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">三方案精确对比（单独 / 并入 / 全局最优拆分）</h2>
@@ -1539,6 +1613,14 @@
               <div id="r-kpi-profit" class="kpi-val num">—</div>
               <div id="r-kpi-profit-sub" class="kpi-sub">—</div>
             </div>
+          </div>
+
+          <div class="inline-pro-hint" role="note" aria-label="电商多 SKU 离线工作台推荐">
+            <span class="inline-pro-hint-text">💡 需要抖店/拼多多/天猫/TikTok 多 SKU 真实净利与退货损耗完整离线工作台？</span>
+            <span class="inline-pro-hint-links">
+              <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1sag==" target="_blank" rel="noopener noreferrer">电商 ROI 工作台 ¥39.9 →</a>
+              <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
+            </span>
           </div>
 
           <div class="card">
@@ -1794,6 +1876,14 @@
             <div id="o-kpi-hourly" class="kpi-val num">—</div>
             <div id="o-kpi-hourly-sub" class="kpi-sub">—</div>
           </div>
+        </div>
+
+        <div class="inline-pro-hint" role="note" aria-label="ATS 简历与多 Offer 谈薪离线工具推荐">
+          <span class="inline-pro-hint-text">💡 需要 ATS 简历诊断 + A4 模板 + 多 Offer 谈薪全套离线工具？</span>
+          <span class="inline-pro-hint-links">
+            <a class="inline-pro-link" href="https://mbd.pub/o/bread/YZaZmZ1saw==" target="_blank" rel="noopener noreferrer">《薪跃 2027》¥29.9 →</a>
+            <a class="inline-pro-link bundle" href="https://mbd.pub/o/bread/YZaZmZ1tZg==" target="_blank" rel="noopener noreferrer">6合1 全家桶 ¥69.9（省 ¥109.5）→</a>
+          </span>
         </div>
 
         <div class="card">
